@@ -2,17 +2,18 @@
 
 namespace App\Models\MasterBackend\SettingUser;
 
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\MasterBackend\UserProfil\User;
+use App\Models\WorkFlow\PositionSubKategoriRkbu;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Position extends Model
 {
     use HasFactory;
     public $incrementing = false;
-    protected $keyType = "string";
-    protected $fillable = ["nama_jabatan", "level_jabatan", "parent_id", "unit_id"];
+    protected $keyType = 'string';
+    protected $fillable = ['nama_jabatan', 'level_jabatan', 'parent_id', 'unit_id'];
 
     protected static function boot()
     {
@@ -27,12 +28,12 @@ class Position extends Model
 
     public function parent()
     {
-        return $this->belongsTo(Position::class, "parent_id");
+        return $this->belongsTo(Position::class, 'parent_id');
     }
 
     public function children()
     {
-        return $this->hasMany(Position::class, "parent_id");
+        return $this->hasMany(Position::class, 'parent_id');
     }
 
     public function users()
@@ -43,5 +44,10 @@ class Position extends Model
     public function unit()
     {
         return $this->belongsTo(Unit::class, 'unit_id');
+    }
+
+    public function subKategoriRkbus()
+    {
+        return $this->hasMany(PositionSubKategoriRkbu::class, 'position_id', 'id');
     }
 }

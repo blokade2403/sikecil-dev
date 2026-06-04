@@ -10,11 +10,7 @@
                 </div>
                 <!--end::Card header-->
                 <!--begin::Card body-->
-                <div class="card-body">
-                    <!--begin::Calendar-->
-                    <div id="kt_calendar_widget_1"></div>
-                    <!--end::Calendar-->
-                </div>
+               
                 <!--end::Card body-->
             </div>
             <!--end::Calendar Widget 1-->

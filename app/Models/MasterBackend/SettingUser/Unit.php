@@ -2,11 +2,12 @@
 
 namespace App\Models\MasterBackend\SettingUser;
 
-use Sabberworm\CSS\Position\Position;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Hiradc;
 use App\Models\MasterBackend\UserProfil\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Sabberworm\CSS\Position\Position;
 
 class Unit extends Model
 {
@@ -23,5 +24,10 @@ class Unit extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    public function hiradcs()
+    {
+        return $this->hasMany(Hiradc::class, 'unit_id');
     }
 }

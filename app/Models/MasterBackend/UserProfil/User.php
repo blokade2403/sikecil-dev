@@ -2,23 +2,25 @@
 
 namespace App\Models\MasterBackend\UserProfil;
 
-use Illuminate\Support\Str;
-
-use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Notifications\Notifiable;
+use App\Models\Employee;
+use App\Models\MasterBackend\SettingInput\TahunAnggaran;
+use App\Models\MasterBackend\SettingUser\AdminPendukung;
 use App\Models\MasterBackend\SettingUser\Fase;
+use App\Models\MasterBackend\SettingUser\LevelUser;
+use App\Models\MasterBackend\SettingUser\Position;
 use App\Models\MasterBackend\SettingUser\Pptk;
 use App\Models\MasterBackend\SettingUser\Role;
 use App\Models\MasterBackend\SettingUser\Unit;
-use App\Models\MasterBackend\SettingUser\Position;
-use App\Models\MasterBackend\SettingUser\LevelUser;
+use App\Models\UserPptk;
+use App\Models\ValidatorRole;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use App\Models\MasterBackend\SettingInput\TahunAnggaran;
-use App\Models\MasterBackend\SettingUser\AdminPendukung;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
@@ -57,18 +59,33 @@ class User extends Authenticatable
     public $incrementing = false;
     protected $keyType = 'string';
 
-    public function position()
+    public function unit()
     {
-        return $this->belongsTo(Position::class, 'position_id');
+        return $this->belongsTo(Unit::class, 'unit_id');
     }
 
     public function roles()
     {
-        return $this->belongsToMany(Role::class, 'role_user');
+        return $this->belongsToMany(
+            Role::class,
+            'role_user',      // nama tabel pivot
+            'user_id',        // foreign key di pivot
+            'role_id'         // foreign key di pivot
+        );
     }
 
-    public function unit()
+    public function employee()
     {
-        return $this->belongsTo(Unit::class, 'unit_id');
+        return $this->hasOne(Employee::class);
+    }
+
+    public function hasRole($roleName)
+    {
+        return $this->roles()->where('nama_role', $roleName)->exists();
+    }
+
+    public function position()
+    {
+        return $this->belongsTo(Position::class, 'position_id');
     }
 }

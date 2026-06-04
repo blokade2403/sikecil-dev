@@ -19,11 +19,10 @@ class UserController extends Controller
         $positions = Position::all();
         $roles = Role::all();
         $units = Unit::all();
-        $fases = Fase::all();
         $users = User::with(['position', 'roles', 'unit'])->get();
         return view(
             'master_backend.user_profil.user.index',
-            compact('users', 'positions', 'roles', 'units', 'fases'),
+            compact('users', 'positions', 'roles', 'units'),
             [
                 'title' => 'Halaman User',
                 'title2' => 'User',
@@ -38,8 +37,7 @@ class UserController extends Controller
         $positions = Position::all();
         $roles = Role::all();
         $units = Unit::all();
-        $fases = Fase::all();
-        return view('master_backend.user.create', compact('positions', 'roles', 'units', 'fases'), [
+        return view('master_backend.user.create', compact('positions', 'roles', 'units'), [
             'title' => 'Halaman Create User',
             'title2' => 'User',
             'routePrefix' => 'users',
@@ -56,7 +54,6 @@ class UserController extends Controller
             'password' => 'required|min:6',
             'unit_id' => 'required',
             'position_id' => 'required',
-            'fase_id' => 'nullable',
             'status_user' => 'required',
             'status_edit' => 'required',
             'roles' => 'required|array',
@@ -71,7 +68,6 @@ class UserController extends Controller
             'password' => Hash::make($request->password),
             'unit_id' => $request->unit_id,
             'position_id' => $request->position_id,
-            'fase_id' => $request->fase_id,
             'status_user' => $request->status_user,
             'status_edit' => $request->status_edit,
         ]);
@@ -116,7 +112,6 @@ class UserController extends Controller
             'password' => 'nullable|min:6',
             'unit_id' => 'required',
             'position_id' => 'required',
-            'fase_id' => 'nullable',
             'status_user' => 'required',
             'status_edit' => 'required',
             'roles' => 'required|array',
@@ -129,7 +124,6 @@ class UserController extends Controller
             'email' => $request->email,
             'unit_id' => $request->unit_id,
             'position_id' => $request->position_id,
-            'fase_id' => $request->fase_id,
             'status_user' => $request->status_user,
             'status_edit' => $request->status_edit,
         ];

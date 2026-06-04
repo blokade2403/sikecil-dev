@@ -1,17 +1,17 @@
   @extends('layouts-login.main')
   @section('container')
       <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
-          <a href="../../demo1/dist/index.html" class="mb-12">
-              <img alt="Logo" src="assets/media/logos/logo-1.svg" class="h-40px" />
+          <a href="#" class="mb-12">
+              <img alt="Logo" src="{{ asset('assets/media/logos/LOGO_SIKECIL.png') }}" class="h-100px h-lg-130px" />
           </a>
           <div class="w-lg-500px bg-body rounded shadow-sm p-10 p-lg-15 mx-auto">
               <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" action="{{ route('login.process') }}"
                   method="POST">
                   @csrf
                   <div class="text-center mb-10">
-                      <h3 class="text-dark mb-3">Halaman Login Sistem RKBU</h3>
+                      <h3 class="text-dark mb-3">Halaman Login Sistem Kesehatan Cilincing</h3>
                       <div class="text-gray-400 fw-bold fx-4">Belum punya akun?
-                          <a href="../../demo1/dist/authentication/flows/basic/sign-up.html"
+                          <a href="#"
                               class="link-primary fw-bolder">Create an Account</a>
                       </div>
                   </div>
@@ -30,11 +30,11 @@
                   </div>
                   <div class="fv-row mb-10">
                       <div class="d-flex flex-stack mb-2">
-                          <label class="form-label fw-bolder text-dark fs-6 mb-0">Tahun Anggaran</label>
+                          <label class="form-label fw-bolder text-dark fs-6 mb-0">Tahun</label>
                       </div>
                       <select name="tahun_anggaran_id" aria-label="Select a Timezone" data-control="select2"
-                          data-placeholder="Pilih tahun anggaran" class="form-select form-select-solid form-select-lg">
-                          <option value="">Select a Tahun Anggaran</option>
+                          data-placeholder="Pilih tahun" class="form-select form-select-solid form-select-lg">
+                          <option value="">Select a Tahun</option>
                           @foreach ($tahun as $tahun_anggaran)
                               <option value="{{ $tahun_anggaran->id }}">
                                   {{ $tahun_anggaran->nama_tahun_anggaran }}</option>

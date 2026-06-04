@@ -1,41 +1,30 @@
 <?php
 
+use App\Http\Controllers\AccidentReportController;
+use App\Http\Controllers\AparCheckController;
+use App\Http\Controllers\AparController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Dashboard\DashboardController;
-use App\Http\Controllers\MasterBackend\SettingInput\AnggaranController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\EmployeeHealthCheckController;
+use App\Http\Controllers\EmployeeMedicalCheckController;
+use App\Http\Controllers\FitnessProgramController;
+use App\Http\Controllers\HiradcController;
 use App\Http\Controllers\MasterBackend\SettingInput\JudulHeaderController;
-use App\Http\Controllers\MasterBackend\SettingInput\KomponenController;
-use App\Http\Controllers\MasterBackend\SettingInput\StatusValidasiController;
-use App\Http\Controllers\MasterBackend\SettingInput\StatusValidasiRkaController;
-use App\Http\Controllers\MasterBackend\SettingInput\TahunAnggaranController;
-use App\Http\Controllers\MasterBackend\SettingInput\TargetSpsController;
-use App\Http\Controllers\MasterBackend\SettingInput\UraianDuaController;
-use App\Http\Controllers\MasterBackend\SettingInput\UraianSatuController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\AktivitasController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\JenisBelanjaController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\JenisKategoriRkbuController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\KategoriRekeningController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\KategoriRkbuController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\KegiatanController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\ObyekBelanjaController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\ProgramController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\RekeningBelanjaController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\SubKategoriRekeningController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\SubKategoriRkbuController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\SubKegiatanController;
-use App\Http\Controllers\MasterBackend\SettingRkbu\SumberDanaController;
 use App\Http\Controllers\MasterBackend\SettingUser\FaseController;
 use App\Http\Controllers\MasterBackend\SettingUser\PositionController;
 use App\Http\Controllers\MasterBackend\SettingUser\RoleController;
 use App\Http\Controllers\MasterBackend\SettingUser\RoleUserController;
 use App\Http\Controllers\MasterBackend\SettingUser\UnitController;
 use App\Http\Controllers\MasterBackend\UserProfil\UserController;
+use App\Models\MasterBackend\SettingInput\JudulHeader;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(AuthController::class)->group(function () {
     Route::get('/', function () {
-        return redirect()->route('login.form');
-    });
+        $header = JudulHeader::first();
+        return view('landing.index', compact('header'));
+    })->name('landing');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login.form');
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -57,6 +46,59 @@ Route::middleware('auth')->group(function () {
         );
     });
 
+    Route::prefix('apars')->group(function () {
+        Route::resource('apar', AparController::class);
+        Route::get('apar/detail/{kode}', [AparController::class, 'detailQR'])
+            ->name('apar.detail.qr');
+        Route::get('/apar-check/{id}', [AparCheckController::class, 'create'])
+            ->name('apar.check.create');
+        Route::post('/apar-check', [AparCheckController::class, 'store'])
+            ->name('apar.check.store');
+        Route::put('/apar/{id}', [AparController::class, 'update'])
+            ->name('apar.update');
+        Route::delete('/apar/{id}', [AparController::class, 'destroy'])
+            ->name('apar.destroy');
+    });
+
+    Route::prefix('employees')->group(function () {
+        Route::resource(
+            'employees',
+            EmployeeController::class
+        );
+    });
+
+    Route::prefix('health-checks')->group(function () {
+        Route::resource(
+            'health-checks',
+            EmployeeHealthCheckController::class
+        );
+        Route::get(
+            '/health-checks/detail/{id}',
+            [EmployeeHealthCheckController::class, 'detail']
+        )->name('health-checks.detail');
+        Route::get(
+            '/fitness-program/{id}',
+            [FitnessProgramController::class, 'create']
+        )->name('fitness-program.create');
+
+        Route::post(
+            '/fitness-program/store',
+            [FitnessProgramController::class, 'store']
+        )->name('fitness-program.store');
+        Route::get(
+            '/fitness-program/{id}/pdf',
+            [FitnessProgramController::class, 'downloadPdf']
+        )->name('fitness-program.pdf');
+    });
+
+    Route::prefix('accident-report')->group(function () {
+        Route::resource('accidents', AccidentReportController::class);
+        Route::get(
+            'accident/{id}/pdf',
+            [AccidentReportController::class, 'exportPdf']
+        )->name('exportPdf.pdf');
+    });
+
     Route::prefix('user-profil')->group(function () {
         Route::resource('users', UserController::class);
         Route::put('users/{id}/update-status', [UserController::class, 'updateStatus'])->name(
@@ -64,30 +106,23 @@ Route::middleware('auth')->group(function () {
         );
     });
 
-    Route::prefix('setting-input')->group(function () {
-        Route::resource('tahun_anggarans', TahunAnggaranController::class);
-        Route::resource('komponens', KomponenController::class);
-        Route::resource('uraian_satus', UraianSatuController::class);
-        Route::resource('uraian_duas', UraianDuaController::class);
-        Route::resource('status_validasis', StatusValidasiController::class);
-        Route::resource('status_validasi_rkas', StatusValidasiRkaController::class);
-        Route::resource('judul_headers', JudulHeaderController::class);
-        Route::resource('anggarans', AnggaranController::class);
-        Route::resource('target_sps', TargetSpsController::class);
+    Route::prefix('Hira-dc')->group(function () {
+        Route::resource('hiradc', HiradcController::class);
+        Route::get('hiradc-matrix', [HiradcController::class, 'matrix'])
+            ->name('hiradc.matrix');
+        Route::get('hiradc-dashboard', [HiradcController::class, 'dashboard'])
+            ->name('hiradc.dashboard');
+        Route::get('hiradc-export', [HiradcController::class, 'exportPdf'])
+            ->name('hiradc.export');
+        Route::get('{id}/submit', [HiradcController::class, 'submit'])
+            ->name('hiradc.submit');
+        Route::get('{id}/approve', [HiradcController::class, 'approve'])
+            ->name('hiradc.approve');
+        Route::get('{id}/reject', [HiradcController::class, 'reject'])
+            ->name('hiradc.reject');
     });
 
-    Route::prefix('setting-rkbu')->group(function () {
-        Route::resource('aktivitas', AktivitasController::class);
-        Route::resource('jenis_belanjas', JenisBelanjaController::class);
-        Route::resource('programs', ProgramController::class);
-        Route::resource('kegiatans', KegiatanController::class);
-        Route::resource('sumber_danas', SumberDanaController::class);
-        Route::resource('sub_kegiatans', SubKegiatanController::class);
-        Route::resource('kategori_rekenings', KategoriRekeningController::class);
-        Route::resource('jenis_kategori_rkbus', JenisKategoriRkbuController::class);
-        Route::resource('obyek_belanjas', ObyekBelanjaController::class);
-        Route::resource('kategori_rkbus', KategoriRkbuController::class);
-        Route::resource('rekening_belanjas', RekeningBelanjaController::class);
-        Route::resource('sub_kategori_rekenings', SubKategoriRekeningController::class);
+    Route::prefix('setting-input')->group(function () {
+        Route::resource('judul_headers', JudulHeaderController::class);
     });
 });

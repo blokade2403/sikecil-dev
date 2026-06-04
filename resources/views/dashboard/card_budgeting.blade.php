@@ -1,12 +1,12 @@
 <div class="row g-5 g-xl-8">
     <div class="col-xl-3">
     <!--begin::Statistics Widget 5-->
-    <a href="#" class="card bg-danger hoverable mb-4" style="height: 120px;">
+    <a href="#" class="card bg-light-primary hoverable mb-4" style="height: 120px;">
         <!--begin::Body-->
         <div class="card-body p-3">
 
             <!-- Icon -->
-            <span class="svg-icon svg-icon-white svg-icon-2x">
+            <span class="svg-icon svg-icon-primary svg-icon-2x">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                     viewBox="0 0 24 24" fill="none">
                     <rect x="8" y="9" width="3" height="10" rx="1.5" fill="black"></rect>
@@ -18,12 +18,12 @@
             </span>
 
             <!-- Text -->
-            <div class="text-white fw-bolder fs-4 mt-3">
-                500M$
+            <div class="text-gray-800 fw-bolder fs-4 mt-3">
+                {{ $total }}
             </div>
 
-            <div class="fw-bold text-white fs-7">
-                SAP UI Progress
+            <div class="fw-bold text-gray-800 fs-7">
+                Total HiraDC
             </div>
 
         </div>
@@ -33,12 +33,12 @@
 </div>
     <div class="col-xl-3">
     <!--begin::Statistics Widget 5-->
-    <a href="#" class="card bg-primary hoverable mb-4" style="height: 120px;">
+    <a href="#" class="card bg-light-info hoverable mb-4" style="height: 120px;">
         <!--begin::Body-->
         <div class="card-body p-3">
 
             <!-- Icon -->
-            <span class="svg-icon svg-icon-white svg-icon-2x">
+            <span class="svg-icon svg-icon-info svg-icon-2x">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none">
                         <path opacity="0.3"
@@ -51,12 +51,12 @@
                 </span>
 
             <!-- Text -->
-            <div class="text-white fw-bolder fs-4 mt-3">
-                500M$
+            <div class="text-gray-800 fw-bolder fs-4 mt-3">
+                {{ $low }}
             </div>
 
-            <div class="fw-bold text-white fs-7">
-                SAP UI Progress
+            <div class="fw-bold text-gray-800 fs-7">
+                Kategori HiraDC Rendah
             </div>
 
         </div>
@@ -66,12 +66,12 @@
 </div>
  <div class="col-xl-3">
     <!--begin::Statistics Widget 5-->
-    <a href="#" class="card bg-primary hoverable mb-4" style="height: 120px;">
+    <a href="#" class="card bg-light-warning hoverable mb-4" style="height: 120px;">
         <!--begin::Body-->
         <div class="card-body p-3">
 
             <!-- Icon -->
-            <span class="svg-icon svg-icon-white svg-icon-2x">
+            <span class="svg-icon svg-icon-primary svg-icon-2x">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none">
                         <path opacity="0.3"
@@ -88,12 +88,12 @@
             </span>
 
             <!-- Text -->
-            <div class="text-white fw-bolder fs-4 mt-3">
-                500M$
+            <div class="text-gray-800 fw-bolder fs-4 mt-3">
+               {{ $medium }}
             </div>
 
-            <div class="fw-bold text-white fs-7">
-                SAP UI Progress
+            <div class="fw-bold text-gray-800 fs-7">
+                Kategori HiraDC Sedang
             </div>
 
         </div>
@@ -103,12 +103,12 @@
 </div>
  <div class="col-xl-3">
     <!--begin::Statistics Widget 5-->
-    <a href="#" class="card bg-primary hoverable mb-4" style="height: 120px;">
+    <a href="#" class="card bg-light-danger hoverable mb-4" style="height: 120px;">
         <!--begin::Body-->
         <div class="card-body p-3">
 
             <!-- Icon -->
-            <span class="svg-icon svg-icon-white svg-icon-2x">
+            <span class="svg-icon svg-icon-danger svg-icon-2x">
                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none">
                         <path opacity="0.3"
@@ -121,12 +121,12 @@
             </span>
 
             <!-- Text -->
-            <div class="text-white fw-bolder fs-4 mt-3">
-                500M$
+            <div class="text-gray-800 fw-bolder fs-4 mt-3">
+                {{ $high }}
             </div>
 
-            <div class="fw-bold text-white fs-7">
-                SAP UI Progress
+            <div class="fw-bold text-gray-800 fs-7">
+                Kategori HiraDC Tinggi
             </div>
 
         </div>
