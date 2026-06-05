@@ -99,13 +99,11 @@
 
 <body>
 
-    {{-- KOP SURAT --}}
-    {{-- KOP SURAT --}}
     <div class="kop">
         <table width="100%">
             <tr>
 
-                {{-- LOGO KIRI --}}
+         
                 <td width="15%" align="left">
                     @if ($logoKiri)
                         <img src="{{ $logoKiri }}" style="width:100px;">
