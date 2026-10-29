@@ -294,6 +294,11 @@ $('#tinggi_badan,#berat_badan')
 <script>
 $(document).on('click','.btn-program-latihan',function(){
 
+    $('#waktu_rockport, #nadi').val('');
+    $('#vo2max, #status, #zona_nadi').text('-');
+    $('#frekuensi_view, #durasi_view, #tipe_view').text('-');
+    $('#vo2_max_input, #status_input, #zona_input, #frekuensi_input, #durasi_input, #tipe_input').val('');
+
     $('#health_check_id').val(
         $(this).data('id')
     );
@@ -364,6 +369,14 @@ $('#waktu_rockport,#nadi').on('keyup change', function(){
         $('#frekuensi_input').val('3x/minggu');
         $('#durasi_input').val('30 menit');
         $('#tipe_input').val('Aerobik');
+
+        $('#frekuensi_view').text($('#frekuensi_input').val());
+        $('#durasi_view').text($('#durasi_input').val());
+        $('#tipe_view').text($('#tipe_input').val());
+    } else {
+        $('#vo2max, #status, #zona_nadi').text('-');
+        $('#frekuensi_view, #durasi_view, #tipe_view').text('-');
+        $('#vo2_max_input, #status_input, #zona_input, #frekuensi_input, #durasi_input, #tipe_input').val('');
     }
 
 });

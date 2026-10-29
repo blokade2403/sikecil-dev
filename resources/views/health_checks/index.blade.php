@@ -1,35 +1,57 @@
 @extends('layouts.main')
 @section('content')
-    <div class="card mb-5 mb-xxl-12">
-        <div class="card-body pt-9 pb-0">
-            <div class="card mb-6 mb-xl-9">
-                <div class="card-body pt-9 pb-0">
-                    <div class="d-flex flex-wrap flex-sm-nowrap mb-6">
-                        <div
-                            class="d-flex flex-center flex-shrink-0 bg-light rounded w-100px h-100px w-lg-150px h-lg-150px me-7 mb-4">
-                            <img class="mw-150px mw-lg-145px" src="{{ asset('assets/media/svg/brand-logos/Logo_kotak.png') }}" alt="image">
+    <style>
+        .health-checks-page .standard-page-hero { align-items: flex-start; gap: 1.5rem; padding: 1.5rem; }
+        .health-checks-page .health-brand {
+            width: 76px; height: 76px; flex: 0 0 76px; margin: 0 !important;
+            border-radius: 14px; background: rgba(255,255,255,.12) !important;
+        }
+        .health-checks-page .health-brand img { width: 68px; height: 68px; object-fit: contain; }
+        .health-checks-page .standard-page-hero > .flex-grow-1 { min-width: 0; width: calc(100% - 100px); }
+        .health-checks-page .standard-page-hero > .flex-grow-1 > .d-flex.justify-content-start,
+        .health-checks-page .standard-page-hero .row { width: 100%; }
+        .health-checks-page .health-stat-card { border: 1px solid rgba(255,255,255,.55); border-radius: 14px; }
+        .health-checks-page .health-table-card { border: 1px solid #edf0f4; border-radius: 16px; overflow: hidden; }
+        .health-checks-page .health-table thead th {
+            padding-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #edf0f4;
+            background: #f8fafc; color: #697586; font-size: 11px; font-weight: 700;
+            letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+        }
+        .health-checks-page .health-table tbody td { padding-top: 16px; padding-bottom: 16px; vertical-align: middle; }
+        @media (max-width: 767.98px) {
+            .health-checks-page .standard-page-hero { display: block !important; padding: 1rem; }
+            .health-checks-page .health-brand { margin-bottom: 1rem !important; }
+            .health-checks-page .standard-page-hero > .flex-grow-1 { width: 100%; }
+        }
+    </style>
+    <div class="health-checks-page">
+        <div class="standard-page-hero d-flex flex-wrap flex-sm-nowrap mb-6">
+                        <div class="health-brand d-flex flex-center flex-shrink-0">
+                            <img src="{{ asset('assets/media/svg/brand-logos/Logo_kotak.png') }}" alt="Logo Sikecil">
                         </div>
                         <div class="flex-grow-1">
                             <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
                                 <div class="d-flex flex-column">
                                     <div class="d-flex align-items-center mb-1">
-                                        <a href="#"
-                                            class="text-gray-800 text-hover-primary fs-2 fw-bolder me-3">{{ $title }}</a>
-                                        <span class="badge badge-light-success me-auto">In Progress</span>
+                                        <h1 class="text-gray-800 fw-bolder fs-2x me-3 mb-0">{{ $title }}</h1>
+                                        <span class="badge badge-light-warning me-auto">TAHUN {{ $selectedYear }}</span>
                                     </div>
-                                    <div class="d-flex flex-wrap fw-bold mb-4 fs-5 text-gray-400">#1 Tool to get started
-                                        with Web Apps any Kind &amp; size</div>
+                                    <div class="d-flex flex-wrap fw-bold mb-4 fs-5 text-gray-400">Ringkasan kondisi kesehatan dan kebugaran pegawai</div>
                                 </div>
-                                <div class="d-flex mb-4" data-bs-toggle="tooltip" data-bs-placement="top"
-                                    data-bs-trigger="hover" title="Click to add a user">
-                                    <a href="#" class="btn btn-sm btn-primary me-3" data-bs-toggle="modal"
+                                <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+                                    <form action="{{ route('health-checks.index') }}" method="GET"
+                                        class="d-flex align-items-center gap-2">
+                                        <label for="filter_tahun" class="text-white fw-bold mb-0">Tahun</label>
+                                        <select id="filter_tahun" name="tahun" class="form-select form-select-solid"
+                                            style="min-width:120px" aria-label="Filter tahun pemeriksaan"
+                                            onchange="this.form.submit()">
+                                            @foreach ($availableYears as $year)
+                                                <option value="{{ $year }}" @selected($year === $selectedYear)>{{ $year }}</option>
+                                            @endforeach
+                                        </select>
+                                    </form>
+                                    <a href="#kt_modal_new_target" class="btn btn-light-primary fw-bold px-5 py-3" data-bs-toggle="modal"
                                         data-bs-target="#kt_modal_new_target">Tambah Data</a>
-                                    <div class="me-0">
-                                        <button class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="bi bi-three-dots fs-3"></i>
-                                        </button>
-                                    </div>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap justify-content-start">
@@ -37,7 +59,7 @@
 
                                     <!-- Total Check -->
                                     <div class="col-xl-3 col-md-6">
-                                        <div class="card card-flush h-100 bg-light-primary hover-elevate-up shadow-sm">
+                                            <div class="health-stat-card card card-flush h-100 bg-light-primary hover-elevate-up shadow-sm">
                                             <div class="card-body d-flex align-items-center">
                                                 <div class="symbol symbol-60px me-5">
                                                     <span class="symbol-label bg-primary">
@@ -59,7 +81,7 @@
 
                                     <!-- Gizi Normal -->
                                     <div class="col-xl-3 col-md-6">
-                                        <div class="card card-flush h-100 bg-light-success hover-elevate-up shadow-sm">
+                                        <div class="health-stat-card card card-flush h-100 bg-light-success hover-elevate-up shadow-sm">
                                             <div class="card-body d-flex align-items-center">
                                                 <div class="symbol symbol-60px me-5">
                                                     <span class="symbol-label bg-success">
@@ -81,7 +103,7 @@
 
                                     <!-- Rata IMT -->
                                     <div class="col-xl-3 col-md-6">
-                                        <div class="card card-flush h-100 bg-light-warning hover-elevate-up shadow-sm">
+                                        <div class="health-stat-card card card-flush h-100 bg-light-warning hover-elevate-up shadow-sm">
                                             <div class="card-body d-flex align-items-center">
                                                 <div class="symbol symbol-60px me-5">
                                                     <span class="symbol-label bg-warning">
@@ -103,7 +125,7 @@
 
                                     <!-- VO2 Max -->
                                     <div class="col-xl-3 col-md-6">
-                                        <div class="card card-flush h-100 bg-light-info hover-elevate-up shadow-sm">
+                                        <div class="health-stat-card card card-flush h-100 bg-light-info hover-elevate-up shadow-sm">
                                             <div class="card-body d-flex align-items-center">
                                                 <div class="symbol symbol-60px me-5">
                                                     <span class="symbol-label bg-info">
@@ -131,24 +153,22 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            @include('health_checks.modal_add')
         </div>
-    </div>
+        @include('health_checks.modal_add')
     <div class="row gy-5 g-xl-8">
         <div class="col-xl-12">
-            <div class="card card-xl-stretch mb-5 mb-xl-8">
+            <div class="health-table-card card card-xl-stretch mb-5 mb-xl-8">
                 <div class="card-header border-0 pt-5">
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bolder fs-3 mb-1">Members Statistics</span>
+                        <span class="card-label fw-bolder fs-3 mb-1">Riwayat Pemeriksaan Kesehatan</span>
                     </h3>
                 </div>
                 <div class="card-body">
                     @include('components.partials.table.showentrysearch')
                     <div class="table-responsive">
                         <table id="kt_customers_table"
-                            class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
+                            class="health-table table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4"
+                            style="min-width:1200px">
                             <thead>
                                 <tr class="fw-bolder text-muted">
                                     <th class="w-25px">
@@ -157,14 +177,14 @@
                                                 data-kt-check="true" data-kt-check-target=".widget-9-check" />
                                         </div>
                                     </th>
-                                    <th class="min-w-20px">No</th>
+                                    <th class="min-w-20px">No.</th>
                                     <th class="min-w-150px">Nama Pegawai</th>
                                     <th class="min-w-120px">Unit</th>
                                     <th class="min-w-120px">IMT</th>
                                     <th class="min-w-120px">Kategori</th>
-                                    <th class="min-w-120px">VO2 Max</th>
+                                    <th class="min-w-120px">VO₂ Max</th>
                                     <th class="min-w-120px">Hasil Kebugaran</th>
-                                    <th class="min-w-100px text-end">Actions</th>
+                                    <th class="min-w-100px text-end">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -181,26 +201,16 @@
                                         </td>
                                         <td>{{ $no++ }}</td>
                                         <td>
-                                            <div class="card mb-2 mb-xxl-6">
-                                                <div class="card-body pb-0">
-                                                    <div class="d-flex align-items-center mb-3">
-                                                        <div class="d-flex align-items-center flex-grow-1">
-                                                            <div class="symbol symbol-45px me-1">
-                                                                <img src="{{ asset('assets/media/svg/brand-logos/tvit.svg') }}"
-                                                                    alt="" />
-                                                            </div>
-                                                            <div class="d-flex flex-column">
-                                                                <a href="#"
-                                                                    class="text-gray-900 text-hover-primary fs-6 fw-bolder">{{ $item->employee->nama }}</a>
-                                                                <span class="text-gray-400 fs-8 fw-bold">Tanggal Test:
-                                                                    {{ \Carbon\Carbon::parse($item->tanggal_test)->format('d-m-Y') }}</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="mb-1">
-                                                        <div class="text-gray-800 fs-8 mb-2">ID : {{ $item->id }}
-                                                        </div>
-                                                    </div>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span class="symbol symbol-45px symbol-circle bg-light-primary">
+                                                    <span class="symbol-label text-primary fw-bold">
+                                                        {{ \Illuminate\Support\Str::substr($item->employee->nama ?? '?', 0, 1) }}
+                                                    </span>
+                                                </span>
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-gray-900 fw-bold">{{ $item->employee->nama ?? 'Pegawai tidak ditemukan' }}</span>
+                                                    <span class="text-muted fs-7">Pemeriksaan {{ \Carbon\Carbon::parse($item->tanggal_test)->format('d M Y') }}</span>
+                                                    <span class="text-gray-400 fs-8">ID: {{ $item->id }}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -208,7 +218,7 @@
                                             <div class="d-flex">
                                                 <div class="d-flex flex-column">
                                                     <span
-                                                        class="text-gray-800 fs-7 fw-normal pt-1">{{ $item->unit->nama_unit ?? 'N/A' }}
+                                                        class="text-gray-800 fs-7 fw-normal pt-1">{{ $item->employee->unit->nama_unit ?? 'N/A' }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -216,9 +226,7 @@
                                         <td>
                                             <div class="d-flex">
                                                 <div class="d-flex flex-column">
-                                                    <span class="text-gray-800 fs-7 fw-normal pt-1">IMT:
-                                                        #&nbsp; {{ $item->imt }}
-                                                    </span>
+                                                    <span class="badge badge-light-primary fs-7">{{ $item->imt }} IMT</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -227,31 +235,31 @@
                                                 <div class="d-flex flex-column">
                                                     @switch($item->klasifikasi_gizi)
                                                         @case('SK')
-                                                            <span class="badge badge-danger">
+                                                            <span class="badge badge-light-danger">
                                                                 Sangat Kurus
                                                             </span>
                                                         @break
 
                                                         @case('K')
-                                                            <span class="badge badge-warning">
+                                                            <span class="badge badge-light-warning">
                                                                 Kurus
                                                             </span>
                                                         @break
 
                                                         @case('N')
-                                                            <span class="badge badge-success">
+                                                            <span class="badge badge-light-success">
                                                                 Normal
                                                             </span>
                                                         @break
 
                                                         @case('G')
-                                                            <span class="badge badge-info">
+                                                            <span class="badge badge-light-info">
                                                                 Gemuk
                                                             </span>
                                                         @break
 
                                                         @case('OB')
-                                                            <span class="badge badge-danger">
+                                                            <span class="badge badge-light-danger">
                                                                 Obesitas
                                                             </span>
                                                         @break
@@ -262,9 +270,8 @@
                                         <td>
                                             <div class="d-flex">
                                                 <div class="d-flex flex-column">
-                                                    <span class="text-gray-800 fs-7 fw-normal pt-1">VO2 Max:
-                                                        #&nbsp; {{ $item->fitnessProgram->vo2_max ?? '-' }}
-                                                    </span>
+                                                    <span class="text-gray-900 fw-bold">{{ $item->fitnessProgram->vo2_max ?? '-' }}</span>
+                                                    <span class="text-muted fs-8">VO₂ Max</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -272,7 +279,7 @@
                                             <div class="d-flex">
                                                 <div class="d-flex flex-column">
                                                     @if ($item->fitnessProgram)
-                                                        <span class="badge badge-primary">
+                                                        <span class="badge badge-light-primary">
 
                                                             {{ $item->fitnessProgram->status }}
 
@@ -296,8 +303,8 @@
                                                     data-tb="{{ $item->tinggi_badan }}"
                                                     data-bb="{{ $item->berat_badan }}" data-imt="{{ $item->imt }}"
                                                     data-kategori="{{ $item->klasifikasi_gizi }}"
-                                                    class="btn-detail btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
-                                                    data-bs-toggle="modal" data-bs-target="#kt_modal_create_account">
+                                                    class="btn-detail btn btn-icon btn-light-primary btn-sm me-1"
+                                                    title="Lihat detail pemeriksaan" aria-label="Lihat detail pemeriksaan">
                                                     <span class="svg-icon svg-icon-3">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="24"
                                                             height="24" viewBox="0 0 24 24" fill="none">

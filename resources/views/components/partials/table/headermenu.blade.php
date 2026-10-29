@@ -1,43 +1,27 @@
- <div class="card mb-6 mb-xl-9">
-                <div class="card-body pt-9 pb-0">
-                    <div class="d-flex flex-wrap flex-sm-nowrap mb-6">
-                        <div
-                            class="d-flex flex-center flex-shrink-0 bg-light rounded w-100px h-100px w-lg-150px h-lg-150px me-7 mb-4">
-                            <img class="mw-150px mw-lg-145px" src="{{ asset('assets/media/svg/brand-logos/Logo_kotak.png') }}" alt="image">
-                        </div>
-                        <div class="flex-grow-1">
-                            <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
-                                <div class="d-flex flex-column">
-                                    <div class="d-flex align-items-center mb-1">
-                                        <a href="#" class="text-gray-800 text-hover-primary fs-2 fw-bolder me-3">{{$title}}</a>
-                                        <span class="badge badge-light-success me-auto">In Progress</span>
-                                    </div>
-                                    <div class="d-flex flex-wrap fw-bold mb-4 fs-5 text-gray-400">#1 Tool to get started
-                                        with Web Apps any Kind &amp; size</div>
-                                </div>
-                                <div class="d-flex mb-4" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover" title="Click to add a user">
-                                    <a href="#" class="btn btn-sm btn-primary me-3" data-bs-toggle="modal"
-                                        data-bs-target="#kt_modal_new_target">Tambah Data</a>
-                                    <div class="me-0">
-                                        <button class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="bi bi-three-dots fs-3"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="d-flex flex-wrap justify-content-start">
-                                <div class="d-flex flex-wrap">
-                                    <div
-                                        class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
-                                        <div class="d-flex align-items-center">
-                                            <div class="fs-4 fw-bolder">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y H:i:s') }}</div>
-                                        </div>
-                                        <div class="fw-bold fs-6 text-gray-400">Tanggal Hari Ini</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div class="card border-0 overflow-hidden mb-6" style="border-radius:16px; background:linear-gradient(115deg,#173b68 0%,#2469a8 60%,#3f91c7 100%);">
+    <div class="card-body p-6 p-lg-8">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-5">
+            <div class="text-white">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge badge-light-warning fw-bold">SIKECIL</span>
+                    @if (!empty($title2))
+                        <span class="text-white-50 fs-7">{{ $title2 }}</span>
+                    @endif
                 </div>
+                <h1 class="text-white fw-bolder fs-2x mb-2">{{ $title ?? $title2 ?? 'Daftar Data' }}</h1>
+                <p class="text-white-50 mb-0">Kelola dan pantau data {{ strtolower($title2 ?? 'halaman ini') }}.</p>
             </div>
+
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="px-4 py-3 rounded" style="min-width:205px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.1);">
+                    <div class="text-white-50 fs-8 fw-bold text-uppercase mb-1">Tanggal dan waktu</div>
+                    <div class="text-white fw-bold">{{ \Carbon\Carbon::now()->translatedFormat('D, d M Y · H:i') }}</div>
+                </div>
+                <a href="#kt_modal_new_target" class="btn btn-light-primary fw-bold px-5 py-3"
+                    data-bs-toggle="modal" data-bs-target="#kt_modal_new_target">
+                    <i class="fas fa-plus me-2"></i>Tambah Data
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

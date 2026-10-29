@@ -24,6 +24,22 @@
     <link href="{{ asset('assets/plugins/custom/fullcalendar/fullcalendar.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <style>
+        .standard-page-hero {
+            padding: 1.5rem;
+            border: 0;
+            border-radius: 16px;
+            background: linear-gradient(115deg, #173b68 0%, #2469a8 60%, #3f91c7 100%);
+        }
+        .standard-page-hero .text-gray-800,
+        .standard-page-hero .text-hover-primary,
+        .standard-page-hero .text-gray-400 { color: rgba(255,255,255,.84) !important; }
+        .standard-page-hero .text-hover-primary { color: #fff !important; }
+        .standard-page-hero img { border-radius: 12px; background: rgba(255,255,255,.12); }
+        @media (max-width: 575.98px) {
+            .standard-page-hero { padding: 1rem; }
+        }
+    </style>
 </head>
 
 

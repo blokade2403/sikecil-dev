@@ -10,22 +10,41 @@ use Illuminate\Support\Str;
 class EmployeeHealthCheckController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
+        preg_match('/(?:19|20)\d{2}/', (string) session('tahun_anggaran'), $sessionYearMatch);
+        $sessionYear = isset($sessionYearMatch[0]) ? (int) $sessionYearMatch[0] : (int) now()->format('Y');
+        $requestedYear = (string) $request->query('tahun', '');
+        $selectedYear = preg_match('/^(19|20)\d{2}$/', $requestedYear)
+            ? (int) $requestedYear
+            : $sessionYear;
+
+        $availableYears = EmployeeHealthCheck::query()
+            ->selectRaw('YEAR(tanggal_test) as year')
+            ->distinct()
+            ->orderByDesc('year')
+            ->pluck('year')
+            ->map(fn ($year) => (int) $year)
+            ->push($sessionYear)
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        $yearChecks = EmployeeHealthCheck::query()->whereYear('tanggal_test', $selectedYear);
         $statistik = [
-            'totalCheck' => EmployeeHealthCheck::count(),
+            'totalCheck' => (clone $yearChecks)->count(),
             'totalPegawai' => Employee::count(),
 
-            'giziNormal' => EmployeeHealthCheck::where('klasifikasi_gizi', 'N')->count(),
-            'giziKurang' => EmployeeHealthCheck::whereIn('klasifikasi_gizi', ['SK', 'K'])->count(),
-            'giziLebih' => EmployeeHealthCheck::whereIn('klasifikasi_gizi', ['G', 'OB'])->count(),
+            'giziNormal' => (clone $yearChecks)->where('klasifikasi_gizi', 'N')->count(),
+            'giziKurang' => (clone $yearChecks)->whereIn('klasifikasi_gizi', ['SK', 'K'])->count(),
+            'giziLebih' => (clone $yearChecks)->whereIn('klasifikasi_gizi', ['G', 'OB'])->count(),
 
-            'fitnessBaik' => EmployeeHealthCheck::where('hasil_kebugaran', 'Baik')->count(),
-            'fitnessSedang' => EmployeeHealthCheck::where('hasil_kebugaran', 'Sedang')->count(),
-            'fitnessKurang' => EmployeeHealthCheck::where('hasil_kebugaran', 'Kurang')->count(),
+            'fitnessBaik' => (clone $yearChecks)->where('hasil_kebugaran', 'Baik')->count(),
+            'fitnessSedang' => (clone $yearChecks)->where('hasil_kebugaran', 'Sedang')->count(),
+            'fitnessKurang' => (clone $yearChecks)->where('hasil_kebugaran', 'Kurang')->count(),
 
-            'avgIMT' => round(EmployeeHealthCheck::avg('imt'), 2),
-            'avgVO2' => round(EmployeeHealthCheck::avg('vo2_max'), 2),
+            'avgIMT' => round((clone $yearChecks)->avg('imt') ?? 0, 2),
+            'avgVO2' => round((clone $yearChecks)->avg('vo2_max') ?? 0, 2),
         ];
 
         $employees = Employee::with([
@@ -40,12 +59,13 @@ class EmployeeHealthCheckController extends Controller
             'employee.unit',
             'fitnessProgram'
         ])
+            ->whereYear('tanggal_test', $selectedYear)
             ->latest()
             ->get();
 
         return view(
             'health_checks.index',
-            compact('data', 'employees', 'statistik'),
+            compact('data', 'employees', 'statistik', 'availableYears', 'selectedYear'),
             [
                 'title' => 'Health Check Employee',
             ]
@@ -115,7 +135,7 @@ class EmployeeHealthCheckController extends Controller
         ]);
 
         return redirect()
-            ->route('health-checks.index')
+            ->route('health-checks.index', ['tahun' => \Carbon\Carbon::parse($request->tanggal_test)->year])
             ->with('success', 'Data berhasil disimpan');
     }
 }

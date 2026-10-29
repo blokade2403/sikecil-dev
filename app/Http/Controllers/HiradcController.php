@@ -11,21 +11,21 @@ use Illuminate\Support\Facades\Auth;
 
 class HiradcController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $data = Hiradc::with('unit')->latest()->get();
+        [$selectedYear, $availableYears] = $this->yearContext($request);
+        $yearQuery = Hiradc::where('tahun_anggaran', $selectedYear);
+        $data = (clone $yearQuery)->with('unit')->latest()->get();
         $units = Unit::all();
 
-        $total = Hiradc::count();
-
-        $low = Hiradc::where('peringkat', 'Low')->count();
-        $medium = Hiradc::where('peringkat', 'Medium')->count();
-        $high = Hiradc::where('peringkat', 'High')->count();
-
-        $pending = Hiradc::whereIn('status', ['submitted', 'approved_supervisor'])->count();
+        $total = $data->count();
+        $low = $data->where('peringkat', 'Low')->count();
+        $medium = $data->where('peringkat', 'Medium')->count();
+        $high = $data->where('peringkat', 'High')->count();
+        $pending = $data->whereIn('status', ['submitted', 'approved_supervisor'])->count();
 
         // Data per unit
-        $perUnit = Unit::withCount('hiradcs')->get();
+        $perUnit = Unit::withCount(['hiradcs' => fn ($query) => $query->where('tahun_anggaran', $selectedYear)])->get();
 
         $matrix = [];
 
@@ -38,27 +38,28 @@ class HiradcController extends Controller
             }
         }
 
-        return view('hiradc.index', compact('data', 'matrix', 'units', 'total', 'low', 'medium', 'high', 'pending', 'perUnit'), [
+        return view('hiradc.index', compact('data', 'matrix', 'units', 'total', 'low', 'medium', 'high', 'pending', 'perUnit', 'availableYears', 'selectedYear'), [
             'title' => 'Halaman HIRADC',
             'title2' => 'Data HIRADC',
             'routePrefix' => 'hiradc',
         ]);
     }
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        $data = Hiradc::with('unit')->latest()->get();
+        [$selectedYear] = $this->yearContext($request);
+        $data = Hiradc::where('tahun_anggaran', $selectedYear)->with('unit')->latest()->get();
         $units = Unit::all();
-        $total = Hiradc::count();
+        $total = $data->count();
 
-        $low = Hiradc::where('peringkat', 'Low')->count();
-        $medium = Hiradc::where('peringkat', 'Medium')->count();
-        $high = Hiradc::where('peringkat', 'High')->count();
+        $low = $data->where('peringkat', 'Low')->count();
+        $medium = $data->where('peringkat', 'Medium')->count();
+        $high = $data->where('peringkat', 'High')->count();
 
-        $pending = Hiradc::whereIn('status', ['submitted', 'approved_supervisor'])->count();
+        $pending = $data->whereIn('status', ['submitted', 'approved_supervisor'])->count();
 
         // Data per unit
-        $perUnit = Unit::withCount('hiradcs')->get();
+        $perUnit = Unit::withCount(['hiradcs' => fn ($query) => $query->where('tahun_anggaran', $selectedYear)])->get();
         return view('hiradc.dashboard', compact('units', 'total', 'low', 'medium', 'high', 'pending', 'perUnit'), [
             'title_header' => 'Dashboard HIRADC',
             'title2' => 'Dashboard HIRADC',
@@ -75,6 +76,7 @@ class HiradcController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'tahun_anggaran' => 'required|integer|digits:4',
             'unit_id' => 'required',
             'aktivitas' => 'required',
             'bahaya' => 'required',
@@ -95,6 +97,7 @@ class HiradcController extends Controller
         }
 
         Hiradc::create([
+            'tahun_anggaran' => $request->tahun_anggaran,
             'unit_id' => $request->unit_id,
             'aktivitas' => $request->aktivitas,
             'bahaya' => $request->bahaya,
@@ -105,12 +108,15 @@ class HiradcController extends Controller
             'peringkat' => $peringkat,
         ]);
 
-        return redirect()->route('hiradc.index')->with('success', 'Data berhasil disimpan');
+        return redirect()
+            ->route('hiradc.index', ['tahun' => $request->tahun_anggaran])
+            ->with('success', 'Data berhasil disimpan');
     }
 
-    public function matrix()
+    public function matrix(Request $request)
     {
-        $data = Hiradc::all();
+        [$selectedYear] = $this->yearContext($request);
+        $data = Hiradc::where('tahun_anggaran', $selectedYear)->get();
 
         $matrix = [];
 
@@ -187,13 +193,38 @@ class HiradcController extends Controller
         return back();
     }
 
-    public function exportPdf()
+    public function exportPdf(Request $request)
     {
-        $data = Hiradc::with('unit')->get();
+        [$selectedYear] = $this->yearContext($request);
+        $data = Hiradc::where('tahun_anggaran', $selectedYear)->with('unit')->get();
 
-        $pdf = Pdf::loadView('hiradc.pdf', compact('data'))
+        $pdf = Pdf::loadView('hiradc.pdf', compact('data', 'selectedYear'))
             ->setPaper('A4', 'landscape');
 
-        return $pdf->download('laporan-hiradc.pdf');
+        return $pdf->download('laporan-hiradc-' . $selectedYear . '.pdf');
+    }
+
+    private function yearContext(Request $request): array
+    {
+        preg_match('/(?:19|20)\\d{2}/', (string) session('tahun_anggaran'), $sessionYearMatch);
+        $sessionYear = isset($sessionYearMatch[0]) ? (int) $sessionYearMatch[0] : (int) now()->format('Y');
+        $requestedYear = (string) $request->query('tahun', '');
+        $selectedYear = preg_match('/^(19|20)\\d{2}$/', $requestedYear)
+            ? (int) $requestedYear
+            : $sessionYear;
+
+        $availableYears = Hiradc::query()
+            ->whereNotNull('tahun_anggaran')
+            ->select('tahun_anggaran')
+            ->distinct()
+            ->orderByDesc('tahun_anggaran')
+            ->pluck('tahun_anggaran')
+            ->map(fn ($year) => (int) $year)
+            ->push($sessionYear)
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        return [$selectedYear, $availableYears];
     }
 }

@@ -1,171 +1,139 @@
 @extends('layouts.main')
+
 @section('content')
-    <!--begin::Row-->
-    <div class="card mb-5 mb-xxl-12">
-        <div class="card-body pt-9 pb-0">
-            @include('components.partials.table.headermenu')
-            @include('master_backend.setting_input.tahun_anggaran.modal_add')
-        </div>
-    </div>
-    <div class="row gy-5 g-xl-8">
-        <div class="col-xl-12">
-            <div class="card card-xl-stretch mb-5 mb-xl-8">
-                <div class="card-header border-0 pt-5">
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bolder fs-3 mb-1">Members Statistics</span>
-                    </h3>
+    <style>
+        .tahun-anggaran-page .tahun-hero { padding: 1.5rem; border-radius: 16px; }
+        .tahun-anggaran-page .tahun-kpi { border: 1px solid rgba(255,255,255,.25); border-radius: 14px; background: rgba(255,255,255,.1); }
+        .tahun-anggaran-page .tahun-card { overflow: hidden; border: 1px solid #edf0f4; border-radius: 16px; }
+        .tahun-anggaran-page .tahun-table thead th {
+            padding-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #edf0f4;
+            background: #f8fafc; color: #697586; font-size: 11px; font-weight: 700;
+            letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+        }
+        .tahun-anggaran-page .tahun-table tbody td { padding-top: 16px; padding-bottom: 16px; vertical-align: middle; }
+        @media (max-width: 575.98px) { .tahun-anggaran-page .tahun-hero { padding: 1rem; } }
+    </style>
+
+    @php
+        $totalAktif = $tahun_anggarans->where('status', 'aktif')->count();
+        $totalNonaktif = $tahun_anggarans->where('status', 'nonaktif')->count();
+    @endphp
+
+    <div class="tahun-anggaran-page">
+        <section class="standard-page-hero tahun-hero mb-6">
+            <div class="d-flex align-items-start justify-content-between gap-4 flex-wrap">
+                <div>
+                    <span class="badge badge-light-warning fw-bold mb-3">PENGATURAN</span>
+                    <h1 class="text-white fw-bolder fs-2x mb-2">Tahun Anggaran</h1>
+                    <p class="text-white-50 fs-5 mb-0">Kelola tahun anggaran dan status yang digunakan sistem.</p>
                 </div>
-                <div class="card-body">
-                    @include('components.partials.table.showentrysearch')
-                    <div class="table-responsive">
-                        <table id="kt_customers_table"
-                            class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
-                            <thead>
-                                <tr class="fw-bolder text-muted">
-                                    <th class="w-25px">
-                                        <div class="form-check form-check-sm form-check-custom form-check-solid">
-                                            <input class="form-check-input" type="checkbox" value="1"
-                                                data-kt-check="true" data-kt-check-target=".widget-9-check" />
-                                        </div>
-                                    </th>
-                                    <th class="min-w-20px">No</th>
-                                    <th class="min-w-150px">Name Tahun Anggaran</th>
-                                    <th class="min-w-140px">Fase Tahun Anggaran</th>
-                                    <th class="min-w-140px">Status</th>
-                                    <th class="min-w-100px text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @php
-                                    $no = 1;
-                                @endphp
-                                    @foreach ($tahun_anggarans as $item)
-                                    <tr>
-                                        <td>
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid">
-                                                <input class="form-check-input widget-9-check" type="checkbox"
-                                                    value="1" />
-                                            </div>
-                                        </td>
-                                        <td>{{ $no++ }}</td>
-                                        <td>
-                                            <div class="card mb-2 mb-xl-6">
-                                                <div class="card-body pb-0">
-                                                    <div class="d-flex align-items-center mb-3">
-                                                        <div class="d-flex align-items-center flex-grow-1">
-                                                            <div class="symbol symbol-45px me-5">
-                                                                <img src="{{ asset('assets/media/svg/brand-logos/tvit.svg') }}"
-                                                                    alt="" />
-                                                            </div>
-                                                            <div class="d-flex flex-column">
-                                                                <a href="#"
-                                                                    class="text-gray-900 text-hover-primary fs-6 fw-bolder">Tahun {{ $item->nama_tahun_anggaran }}</a>
-                                                                <span
-                                                                    class="text-gray-400 fw-bold">{{ $item->created_at }}</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="mb-1">
-                                                        <div class="text-gray-800 fs-8 mb-0">ID : {{ $item->id }}</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-gray-800">#&nbsp;{{ $item->fase->nama_fase }}</span>
-                                        </td>
-                                         <td>
-                                            @if ($item->status == 'aktif')
-                                                <span class="badge badge-success">{{ $item->status }}</span>
-                                            @else
-                                                <span class="badge badge-secondary">{{ $item->status }}</span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            <div class="d-flex justify-content-end flex-shrink-0">
-                                                <a href="#"
-                                                    class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
-                                                    data-bs-toggle="modal" data-bs-target="#kt_modal_create_account">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen019.svg-->
-                                                    <span class="svg-icon svg-icon-3">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                            height="24" viewBox="0 0 24 24" fill="none">
-                                                            <path
-                                                                d="M17.5 11H6.5C4 11 2 9 2 6.5C2 4 4 2 6.5 2H17.5C20 2 22 4 22 6.5C22 9 20 11 17.5 11ZM15 6.5C15 7.9 16.1 9 17.5 9C18.9 9 20 7.9 20 6.5C20 5.1 18.9 4 17.5 4C16.1 4 15 5.1 15 6.5Z"
-                                                                fill="black" />
-                                                            <path opacity="0.3"
-                                                                d="M17.5 22H6.5C4 22 2 20 2 17.5C2 15 4 13 6.5 13H17.5C20 13 22 15 22 17.5C22 20 20 22 17.5 22ZM4 17.5C4 18.9 5.1 20 6.5 20C7.9 20 9 18.9 9 17.5C9 16.1 7.9 15 6.5 15C5.1 15 4 16.1 4 17.5Z"
-                                                                fill="black" />
-                                                        </svg>
-                                                    </span>
-                                                    <!--end::Svg Icon-->
-                                                </a>
-                                                <a href="#"
-                                                    class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#modal_edit_tahun_anggaran_{{ $item->id }}">
-                                                    <!--begin::Svg Icon-->
-                                                    <span class="svg-icon svg-icon-3">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                            height="24" viewBox="0 0 24 24" fill="none">
-                                                            <path opacity="0.3"
-                                                                d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z"
-                                                                fill="black" />
-                                                            <path
-                                                                d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z"
-                                                                fill="black" />
-                                                        </svg>
-                                                    </span>
-                                                    <!--end::Svg Icon-->
-                                                </a>
-                                                <form action="{{ route('tahun_anggarans.destroy', $item->id) }}" method="POST"
-                                                    class="d-inline form-delete">
-
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <button type="submit"
-                                                        class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm">
-
-                                                        <!--begin::Svg Icon-->
-                                                        <span class="svg-icon svg-icon-3">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                                height="24" viewBox="0 0 24 24" fill="none">
-
-                                                                <path
-                                                                    d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z"
-                                                                    fill="black" />
-
-                                                                <path opacity="0.5"
-                                                                    d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z"
-                                                                    fill="black" />
-
-                                                                <path opacity="0.5"
-                                                                    d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z"
-                                                                    fill="black" />
-                                                            </svg>
-                                                        </span>
-                                                        <!--end::Svg Icon-->
-
-                                                    </button>
-
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                            <!--end::Table body-->
-                        </table>
-                        @include('master_backend.setting_input.tahun_anggaran.modal_edit')
-                        <!--end::Table-->
-                    </div>
-                    <!--end::Table container-->
-                </div>
-                <!--begin::Body-->
+                <button type="button" class="btn btn-light-primary fw-bold px-5 py-3"
+                    data-bs-toggle="modal" data-bs-target="#kt_modal_new_target">
+                    <i class="fas fa-plus me-2"></i>Tambah Tahun
+                </button>
             </div>
-            <!--end::Tables Widget 9-->
-        </div>
+            <div class="row g-3 mt-4">
+                <div class="col-4 col-xl-4">
+                    <div class="tahun-kpi p-4 h-100"><div class="text-white-50 fs-8 text-uppercase fw-bold">Total tahun</div><div class="text-white fs-2 fw-bolder">{{ $tahun_anggarans->count() }}</div></div>
+                </div>
+                <div class="col-4 col-xl-4">
+                    <div class="tahun-kpi p-4 h-100"><div class="text-white-50 fs-8 text-uppercase fw-bold">Aktif</div><div class="text-white fs-2 fw-bolder">{{ $totalAktif }}</div></div>
+                </div>
+                <div class="col-4 col-xl-4">
+                    <div class="tahun-kpi p-4 h-100"><div class="text-white-50 fs-8 text-uppercase fw-bold">Nonaktif</div><div class="text-white fs-2 fw-bolder">{{ $totalNonaktif }}</div></div>
+                </div>
+            </div>
+        </section>
+
+        @include('master_backend.setting_input.tahun_anggaran.modal_add')
+
+        <section class="tahun-card card mb-6">
+            <div class="card-header border-0 pt-6">
+                <div>
+                    <h2 class="card-title text-gray-900 fw-bolder fs-3 mb-1">Daftar Tahun Anggaran</h2>
+                    <span class="text-muted fs-7">Daftar tahun anggaran yang tersedia</span>
+                </div>
+            </div>
+            <div class="card-body pt-3">
+                @include('components.partials.table.showentrysearch')
+                <div class="table-responsive">
+                    <table id="kt_customers_table" class="tahun-table table table-hover align-middle gs-0 gy-4" style="min-width:800px">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Tahun anggaran</th>
+                                <th>Status</th>
+                                <th>Dibuat</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($tahun_anggarans as $item)
+                                <tr>
+                                    <td class="text-muted fw-bold">{{ $loop->iteration }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="symbol symbol-45px symbol-circle bg-light-primary">
+                                                <span class="symbol-label text-primary"><i class="fas fa-calendar-alt fs-3"></i></span>
+                                            </span>
+                                            <div>
+                                                <div class="text-gray-900 fw-bolder fs-5">{{ $item->nama_tahun_anggaran }}</div>
+                                                <div class="text-muted fs-8">ID: {{ $item->id }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge {{ $item->status === 'aktif' ? 'badge-light-success' : 'badge-light-secondary' }}">
+                                            {{ $item->status === 'aktif' ? 'Aktif' : 'Nonaktif' }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted">{{ $item->created_at?->format('d M Y') ?? '-' }}</td>
+                                    <td>
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <button type="button" class="btn btn-light btn-active-light-primary btn-icon btn-sm"
+                                                title="Edit tahun anggaran" aria-label="Edit tahun anggaran"
+                                                data-bs-toggle="modal" data-bs-target="#modal_edit_tahun_anggaran_{{ $item->id }}">
+                                                <i class="fas fa-pen"></i>
+                                            </button>
+                                            <form action="{{ route('tahun_anggarans.destroy', $item->id) }}" method="POST"
+                                                onsubmit="return confirm('Hapus tahun anggaran ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-light btn-active-light-danger btn-icon btn-sm"
+                                                    title="Hapus tahun anggaran" aria-label="Hapus tahun anggaran">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                @if ($tahun_anggarans->isEmpty())
+                    <div class="text-center py-10">
+                        <div class="text-gray-400 mb-3"><i class="fas fa-calendar-alt fs-2x"></i></div>
+                        <div class="text-gray-800 fw-bold mb-1">Belum ada tahun anggaran</div>
+                        <div class="text-muted fs-7">Gunakan tombol “Tambah Tahun” untuk membuat data.</div>
+                    </div>
+                @endif
+                @include('master_backend.setting_input.tahun_anggaran.modal_edit')
+            </div>
+        </section>
     </div>
-    @include('components.partials.calender')
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const context = @json(old('_modal_context'));
+                const modalId = context === 'edit'
+                    ? 'modal_edit_tahun_anggaran_' + @json(old('_tahun_anggaran_id'))
+                    : 'kt_modal_new_target';
+                const modalElement = document.getElementById(modalId);
+                if (modalElement && window.bootstrap) {
+                    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+                }
+            });
+        </script>
+    @endif
 @endsection

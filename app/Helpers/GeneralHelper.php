@@ -2,15 +2,7 @@
 <?php
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
-use App\Models\MasterBackend\SettingInput\TahunAnggaran;
 use App\Models\MasterBackend\SettingBelanja\UsulanBarang;
-
-function faseAktif()
-{
-    $tahun = TahunAnggaran::find(session("tahun_anggaran"));
-
-    return $tahun?->fase?->nama_fase;
-}
 
 if (!function_exists("breadcrumb_name")) {
     function breadcrumb_name($segment)

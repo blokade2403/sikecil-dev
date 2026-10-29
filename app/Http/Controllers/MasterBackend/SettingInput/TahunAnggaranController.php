@@ -4,9 +4,7 @@ namespace App\Http\Controllers\MasterBackend\SettingInput;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Validator;
 use App\Models\MasterBackend\SettingInput\TahunAnggaran;
-use App\Models\MasterBackend\SettingUser\Fase;
 
 class TahunAnggaranController extends Controller
 {
@@ -15,11 +13,12 @@ class TahunAnggaranController extends Controller
      */
     public function index()
     {
-        $tahun_anggarans = TahunAnggaran::all();
-        $fase = Fase::all();
+        $tahun_anggarans = TahunAnggaran::query()
+            ->orderByDesc('nama_tahun_anggaran')
+            ->get();
         return view(
             'master_backend.setting_input.tahun_anggaran.index',
-            compact('tahun_anggarans', 'fase'),
+            compact('tahun_anggarans'),
             [
                 'title' => 'Halaman Tahun Anggaran',
                 'title2' => 'Tahun Anggaran',
@@ -30,34 +29,21 @@ class TahunAnggaranController extends Controller
 
     public function create()
     {
-        $fase = Fase::all();
-        return view('master_backend.setting_input.tahun_anggaran.create', [
-            'title' => 'Halaman Tahun Anggaran',
-            'title2' => 'Tahun Anggaran',
-            'routePrefix' => 'tahun_anggarans',
-            'fase' => $fase,
-        ]);
+        return redirect()->route('tahun_anggarans.index');
     }
 
-    public function store(Request $request, TahunAnggaran $TahunAnggaran)
+    public function store(Request $request)
     {
-        $request->validate([
-            'nama_tahun_anggaran' => 'required',
-            'status' => 'required',
-            'fase_id' => 'required',
+        $validated = $request->validate([
+            'nama_tahun_anggaran' => 'required|string|max:100',
+            'status' => 'required|in:aktif,nonaktif',
         ]);
 
-        $TahunAnggaran = new TahunAnggaran([
-            'nama_tahun_anggaran' => $request->nama_tahun_anggaran,
-            'status' => $request->status,
-            'fase_id' => $request->fase_id,
-        ]);
-
-        $TahunAnggaran->save();
+        TahunAnggaran::create($validated);
 
         return redirect()
             ->route('tahun_anggarans.index')
-            ->with('success', 'Tahun Anggaran updated successfully.');
+            ->with('success', 'Tahun anggaran berhasil ditambahkan.');
     }
 
     /**
@@ -65,7 +51,7 @@ class TahunAnggaranController extends Controller
      */
     public function show(TahunAnggaran $TahunAnggaran)
     {
-        return view('master_backend.setting_input.tahun_anggaran.show', compact('TahunAnggaran'));
+        return redirect()->route('tahun_anggarans.index');
     }
 
     /**
@@ -73,13 +59,7 @@ class TahunAnggaranController extends Controller
      */
     public function edit(TahunAnggaran $TahunAnggaran)
     {
-        $fase = Fase::all();
-        return view('master_backend.setting_input.tahun_anggaran.edit', compact('TahunAnggaran'), [
-            'title' => 'Halaman Tahun Anggaran',
-            'title2' => 'Tahun Anggaran',
-            'routePrefix' => 'tahun_anggarans',
-            'fase' => $fase,
-        ]);
+        return redirect()->route('tahun_anggarans.index');
     }
 
     /**
@@ -87,37 +67,15 @@ class TahunAnggaranController extends Controller
      */
     public function update(Request $request, TahunAnggaran $TahunAnggaran)
     {
-        $validator = Validator::make(
-            $request->all(),
-            [
-                'nama_tahun_anggaran' => 'required',
-                'status' => 'required',
-                'fase_id' => 'required',
-            ],
-            [
-                'nama_tahun_anggaran' => 'Nama Tahun Harus diisi !!',
-                'status' => 'Status Harus dipilih !!',
-                'fase_id' => 'Fase Tahun Harus dipilih !!',
-            ],
-        );
-
-        if ($validator->fails()) {
-            $errors = $validator->error();
-            $errorMessages = implode(' ', $errors->all());
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', 'Periksa Kembali Update Data Anda !!' . $errorMessages);
-        }
-
-        $TahunAnggaran->update([
-            'nama_tahun_anggaran' => $request->nama_tahun_anggaran,
-            'status' => $request->status,
-            'fase_id' => $request->fase_id,
+        $validated = $request->validate([
+            'nama_tahun_anggaran' => 'required|string|max:100',
+            'status' => 'required|in:aktif,nonaktif',
         ]);
+
+        $TahunAnggaran->update($validated);
         return redirect()
             ->route('tahun_anggarans.index')
-            ->with('success', 'Data Berhasil di Update');
+            ->with('success', 'Tahun anggaran berhasil diperbarui.');
     }
 
     /**

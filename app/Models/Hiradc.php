@@ -15,6 +15,7 @@ class Hiradc extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
+        'tahun_anggaran',
         'unit_id',
         'aktivitas',
         'bahaya',

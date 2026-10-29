@@ -53,7 +53,7 @@ class AuthController extends Controller
         }
 
         // Ambil tahun anggaran
-        $tahun = TahunAnggaran::with('fase')->where('id', $request->tahun_anggaran_id)->first();
+        $tahun = TahunAnggaran::where('id', $request->tahun_anggaran_id)->first();
 
         $unit = Unit::find($user->unit_id);
         $position = Position::find($user->position_id);
@@ -72,11 +72,9 @@ class AuthController extends Controller
         Session::put('position_id', $user->position_id);
         Session::put('nama_jabatan', $position?->nama_jabatan);
         Session::put('tahun_anggaran', $tahun->nama_tahun_anggaran);
-        Session::put('fase_tahun_anggaran', $tahun->fase?->nama_fase);
-        Session::put('fase_tahun_anggaran_id', $tahun->fase_id);
         Session::put('nama_unit', $unit?->nama_unit);
 
-        return redirect()->route('dashboard');
+        return redirect()->intended(route('dashboard'));
     }
 
     public function logout(Request $request)

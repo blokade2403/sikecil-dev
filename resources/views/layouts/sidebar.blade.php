@@ -165,6 +165,12 @@
                      </span>
                      <div class="menu-sub menu-sub-accordion menu-active-bg">
                          <div class="menu-item">
+                             <a class="menu-link" href="{{ route('tahun_anggarans.index') }}">
+                                 <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                 <span class="menu-title">Tahun Anggaran</span>
+                             </a>
+                         </div>
+                         <div class="menu-item">
                              <a class="menu-link" href="{{ route('judul_headers.index') }}">
                                  <span class="menu-bullet">
                                      <span class="bullet bullet-dot"></span>

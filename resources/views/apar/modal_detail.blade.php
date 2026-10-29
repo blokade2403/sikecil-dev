@@ -1,281 +1,172 @@
- @foreach ($apars as $apar)
-<div class="modal fade" id="aparModal{{ $apar->id }}" tabindex="-1">
-    <div class="modal-dialog modal-xl">
-        <div class="modal-content">
+<style>
+    .apar-detail-modal { overflow: hidden; border: 0; border-radius: 18px; box-shadow: 0 24px 70px rgba(16,24,40,.2); }
+    .apar-detail-modal .modal-header {
+        padding: 1.5rem 1.75rem; border: 0;
+        background: linear-gradient(115deg, #173b68 0%, #2469a8 60%, #3f91c7 100%);
+    }
+    .apar-detail-modal .modal-header h2 { color: #fff; }
+    .apar-detail-modal .modal-header p { color: rgba(255,255,255,.75); }
+    .apar-detail-modal .apar-detail-card,
+    .apar-detail-modal .apar-check-card,
+    .apar-detail-modal .apar-history-item { border: 1px solid #edf0f4; border-radius: 14px; }
+    .apar-detail-modal .apar-qr-preview { width: 190px; height: 190px; max-width: 100%; border: 1px solid #edf0f4; border-radius: 14px; object-fit: contain; }
+    .apar-detail-modal .apar-check-card { height: 100%; background: #f8fafc; }
+    .apar-detail-modal .apar-history-item { background: #fff; }
+</style>
 
-            {{-- Header --}}
-            <div class="modal-header">
-                <div>
-                    <h2 class="fw-bolder mb-1">
-                        Detail APAR
-                    </h2>
-                    <div class="text-muted fs-7">
-                        {{ $apar->lokasi }} • {{ $apar->kode_qr }}
+@foreach ($apars as $apar)
+    @php
+        $aparConditionClass = match ($apar->kondisi) {
+            'Baik' => 'badge-light-success',
+            'Rusak' => 'badge-light-danger',
+            'Habis' => 'badge-light-warning',
+            default => 'badge-light-secondary',
+        };
+    @endphp
+    <div class="modal fade" id="aparModal{{ $apar->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content apar-detail-modal">
+                <div class="modal-header">
+                    <div>
+                        <span class="badge badge-light-warning fw-bold mb-2">INVENTARIS KESELAMATAN</span>
+                        <h2 class="fw-bolder mb-1">Detail APAR</h2>
+                        <p class="mb-0">{{ $apar->lokasi }} <span class="mx-1">·</span> {{ $apar->kode_qr }}</p>
                     </div>
+                    <button type="button" class="btn btn-icon btn-sm btn-active-light-primary text-white"
+                        data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="fas fa-times fs-3"></i>
+                    </button>
                 </div>
 
-                <div class="btn btn-icon btn-sm btn-active-light-primary"
-                    data-bs-dismiss="modal">
-                    <i class="ki-duotone ki-cross fs-2"></i>
-                </div>
-            </div>
+                <div class="modal-body p-5 p-lg-8">
+                    <div class="row g-5">
+                        <div class="col-lg-4">
+                            <section class="apar-detail-card h-100 p-5 text-center">
+                                <div class="text-muted fs-8 fw-bold text-uppercase mb-3">Identitas APAR</div>
+                                <img class="apar-qr-preview mb-4"
+                                    src="https://quickchart.io/qr?text={{ urlencode($apar->qr_url) }}&size=250"
+                                    alt="QR code APAR {{ $apar->kode_qr }}" loading="lazy">
+                                <h3 class="text-gray-900 fw-bolder fs-3 mb-1">{{ $apar->kode_qr }}</h3>
+                                <div class="text-muted mb-4">{{ $apar->jenis_apar }} · {{ $apar->ukuran }}</div>
+                                <span class="badge {{ $aparConditionClass }} fs-7">{{ $apar->kondisi ?: 'Kondisi belum dicatat' }}</span>
 
-            {{-- Body --}}
-            <div class="modal-body py-10 px-lg-17">
-
-                <div class="row g-6">
-
-                    {{-- LEFT --}}
-                    <div class="col-lg-4">
-
-                        <div class="card card-flush shadow-sm">
-
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h3>Informasi APAR</h3>
+                                <div class="separator my-5"></div>
+                                <div class="d-flex justify-content-between gap-3 py-2 text-start">
+                                    <span class="text-muted">Lokasi</span><span class="text-gray-800 fw-bold">{{ $apar->lokasi }}</span>
                                 </div>
-                            </div>
-
-                            <div class="card-body text-center">
-
-                                <div class="mb-7">
-                                    <img class="w-175px"
-                                        src="https://quickchart.io/qr?text={{ urlencode(route('apar.detail.qr',$apar->kode_qr)) }}&size=250">
+                                <div class="d-flex justify-content-between gap-3 py-2 text-start">
+                                    <span class="text-muted">Tanggal kedaluwarsa</span>
+                                    <span class="text-gray-800 fw-bold">{{ $apar->expire_date?->format('d M Y') ?? '-' }}</span>
                                 </div>
-
-                                <div class="separator separator-dashed mb-6"></div>
-
-                                <div class="d-flex flex-column">
-
-                                    <div class="d-flex justify-content-between mb-3">
-                                        <span class="text-gray-600">Kode QR</span>
-                                        <span class="fw-bold">
-                                            {{ $apar->kode_qr }}
-                                        </span>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-3">
-                                        <span class="text-gray-600">Lokasi</span>
-                                        <span class="fw-bold">
-                                            {{ $apar->lokasi }}
-                                        </span>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-3">
-                                        <span class="text-gray-600">Jenis</span>
-                                        <span class="fw-bold">
-                                            {{ $apar->jenis_apar }}
-                                        </span>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-3">
-                                        <span class="text-gray-600">Ukuran</span>
-                                        <span class="fw-bold">
-                                            {{ $apar->ukuran }}
-                                        </span>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-3">
-                                        <span class="text-gray-600">Expire Date</span>
-                                        <span class="fw-bold text-danger">
-                                            {{ \Carbon\Carbon::parse($apar->expire_date)->format('d M Y') }}
-                                        </span>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between">
-                                        <span class="text-gray-600">Status</span>
-
-                                        <span class="badge badge-light-success">
-                                            {{ $apar->kondisi }}
-                                        </span>
-                                    </div>
-
+                                <div class="d-flex justify-content-between gap-3 py-2 text-start">
+                                    <span class="text-muted">Terdaftar</span>
+                                    <span class="text-gray-800 fw-bold">{{ $apar->created_at?->format('d M Y') ?? '-' }}</span>
                                 </div>
-
-                            </div>
-
+                            </section>
                         </div>
 
-                    </div>
-
-                    {{-- RIGHT --}}
-                    <div class="col-lg-8">
-
-                        <div class="card card-flush shadow-sm">
-
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h3>Checklist APAR</h3>
+                        <div class="col-lg-8">
+                            <section class="apar-detail-card p-5 p-lg-6">
+                                <div class="d-flex align-items-center gap-3 mb-5">
+                                    <span class="symbol symbol-45px symbol-circle bg-light-primary">
+                                        <span class="symbol-label text-primary"><i class="fas fa-clipboard-check fs-2"></i></span>
+                                    </span>
+                                    <div>
+                                        <h3 class="text-gray-900 fw-bolder fs-4 mb-1">Checklist APAR</h3>
+                                        <span class="text-muted fs-7">Catat kondisi komponen saat inspeksi.</span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="card-body">
-
-                                <form method="POST"
-                                    action="{{ route('apar.check.store') }}">
+                                <form method="POST" action="{{ route('apar.check.store') }}">
                                     @csrf
-
-                                    <input type="hidden"
-                                        name="apar_id"
-                                        value="{{ $apar->id }}">
-
-                                    <div class="row g-5">
-
+                                    <input type="hidden" name="apar_id" value="{{ $apar->id }}">
+                                    <div class="row g-4">
                                         <div class="col-md-6">
-                                            <label class="required form-label">
-                                                Selang
-                                            </label>
-
-                                            <select name="selang"
-                                                class="form-select form-select-solid">
-                                                <option value="1">Baik</option>
-                                                <option value="0">Rusak</option>
-                                            </select>
+                                            <div class="apar-check-card p-4">
+                                                <label for="selang{{ $apar->id }}" class="form-label fw-bold">Selang</label>
+                                                <select id="selang{{ $apar->id }}" name="selang" class="form-select form-select-solid">
+                                                    <option value="1">Baik</option><option value="0">Rusak</option>
+                                                </select>
+                                            </div>
                                         </div>
-
                                         <div class="col-md-6">
-                                            <label class="required form-label">
-                                                Pengunci
-                                            </label>
-
-                                            <select name="pengunci"
-                                                class="form-select form-select-solid">
-                                                <option value="1">Baik</option>
-                                                <option value="0">Rusak</option>
-                                            </select>
+                                            <div class="apar-check-card p-4">
+                                                <label for="pengunci{{ $apar->id }}" class="form-label fw-bold">Pengunci</label>
+                                                <select id="pengunci{{ $apar->id }}" name="pengunci" class="form-select form-select-solid">
+                                                    <option value="1">Baik</option><option value="0">Rusak</option>
+                                                </select>
+                                            </div>
                                         </div>
-
                                         <div class="col-md-6">
-                                            <label class="required form-label">
-                                                Isi Tabung
-                                            </label>
-
-                                            <select name="isi_tabung"
-                                                class="form-select form-select-solid">
-                                                <option value="1">Penuh</option>
-                                                <option value="0">Kosong</option>
-                                            </select>
+                                            <div class="apar-check-card p-4">
+                                                <label for="isi_tabung{{ $apar->id }}" class="form-label fw-bold">Isi tabung</label>
+                                                <select id="isi_tabung{{ $apar->id }}" name="isi_tabung" class="form-select form-select-solid">
+                                                    <option value="1">Penuh</option><option value="0">Kosong</option>
+                                                </select>
+                                            </div>
                                         </div>
-
                                         <div class="col-md-6">
-                                            <label class="required form-label">
-                                                Kondisi Fisik
-                                            </label>
-
-                                            <select name="kondisi_fisik"
-                                                class="form-select form-select-solid">
-                                                <option value="1">Baik</option>
-                                                <option value="0">Rusak</option>
-                                            </select>
+                                            <div class="apar-check-card p-4">
+                                                <label for="kondisi_fisik{{ $apar->id }}" class="form-label fw-bold">Kondisi fisik</label>
+                                                <select id="kondisi_fisik{{ $apar->id }}" name="kondisi_fisik" class="form-select form-select-solid">
+                                                    <option value="1">Baik</option><option value="0">Rusak</option>
+                                                </select>
+                                            </div>
                                         </div>
-
                                         <div class="col-12">
-                                            <label class="form-label">
-                                                Catatan
-                                            </label>
-
-                                            <textarea class="form-control form-control-solid"
-                                                rows="4"
-                                                name="catatan"></textarea>
+                                            <label for="catatan{{ $apar->id }}" class="form-label fw-bold">Catatan inspeksi</label>
+                                            <textarea id="catatan{{ $apar->id }}" name="catatan" class="form-control form-control-solid" rows="3" placeholder="Tambahkan catatan bila diperlukan"></textarea>
                                         </div>
-
-                                        <div class="col-12">
-                                            <button type="submit"
-                                                class="btn btn-primary">
-                                                <i class="ki-duotone ki-check fs-2"></i>
-                                                Simpan Checklist
+                                        <div class="col-12 d-flex justify-content-end">
+                                            <button type="submit" class="btn btn-primary px-5">
+                                                <i class="fas fa-check me-2"></i>Simpan Checklist
                                             </button>
                                         </div>
-
                                     </div>
-
                                 </form>
-
-                            </div>
-
+                            </section>
                         </div>
 
-                    </div>
-
-                    {{-- HISTORY --}}
-                    <div class="col-12">
-
-                        <div class="card card-flush shadow-sm">
-
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h3>Riwayat Checklist</h3>
+                        <div class="col-12">
+                            <section class="apar-detail-card p-5 p-lg-6">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-5">
+                                    <div>
+                                        <h3 class="text-gray-900 fw-bolder fs-4 mb-1">Riwayat Checklist</h3>
+                                    <span class="text-muted fs-7">Catatan pemeriksaan APAR tahun {{ $sessionYear }}</span>
+                                    </div>
+                                    <span class="badge badge-light-primary">{{ $apar->checks->count() }} pemeriksaan</span>
                                 </div>
 
-                                <div class="card-toolbar">
-                                    <span class="badge badge-light-primary">
-                                        {{ $apar->checks->count() }} Data
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="card-body">
-
-                                <div class="timeline-label">
-
-                                    @forelse($apar->checks as $check)
-
-                                        <div class="timeline-item">
-
-                                            <div class="timeline-label fw-bold text-gray-800 fs-7">
-                                                {{ $check->created_at->format('d/m/Y H:i') }}
-                                            </div>
-
-                                            <div class="timeline-badge">
-                                                <i class="fa fa-genderless text-primary fs-1"></i>
-                                            </div>
-
-                                            <div class="fw-mormal timeline-content text-muted ps-3">
-
-                                                <span class="fw-bold text-dark">
-                                                    {{ $check->user->name ?? '-' }}
-                                                </span>
-
-                                                @if($check->kondisi_fisik)
-                                                    <span class="badge badge-light-success ms-2">
-                                                        Baik
+                                <div class="row g-3">
+                                    @forelse ($apar->checks as $check)
+                                        <div class="col-12">
+                                            <article class="apar-history-item p-4">
+                                                <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
+                                                    <div>
+                                                        <div class="text-gray-900 fw-bold">{{ $check->user->nama ?? $check->user->name ?? '-' }}</div>
+                                                        <div class="text-muted fs-7">{{ $check->created_at->format('d M Y · H:i') }}</div>
+                                                    </div>
+                                                    <span class="badge {{ $check->kondisi_fisik ? 'badge-light-success' : 'badge-light-danger' }}">
+                                                        {{ $check->kondisi_fisik ? 'Kondisi fisik baik' : 'Kondisi fisik rusak' }}
                                                     </span>
-                                                @else
-                                                    <span class="badge badge-light-danger ms-2">
-                                                        Rusak
-                                                    </span>
-                                                @endif
-
-                                                <div class="mt-2">
-                                                    {{ $check->catatan ?? '-' }}
                                                 </div>
-
-                                            </div>
-
+                                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                                    <span class="badge {{ $check->selang ? 'badge-light-success' : 'badge-light-danger' }}">Selang: {{ $check->selang ? 'Baik' : 'Rusak' }}</span>
+                                                    <span class="badge {{ $check->pengunci ? 'badge-light-success' : 'badge-light-danger' }}">Pengunci: {{ $check->pengunci ? 'Baik' : 'Rusak' }}</span>
+                                                    <span class="badge {{ $check->isi_tabung ? 'badge-light-success' : 'badge-light-danger' }}">Isi tabung: {{ $check->isi_tabung ? 'Penuh' : 'Kosong' }}</span>
+                                                </div>
+                                                <div class="text-gray-600">{{ $check->catatan ?: 'Tidak ada catatan.' }}</div>
+                                            </article>
                                         </div>
-
                                     @empty
-
-                                        <div class="text-center py-10 text-muted">
-                                            Belum ada checklist
-                                        </div>
-
+                                        <div class="col-12 text-center py-8 text-muted">Belum ada checklist untuk APAR ini.</div>
                                     @endforelse
-
                                 </div>
-
-                            </div>
-
+                            </section>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
     </div>
-</div>
-
- @endforeach
+@endforeach

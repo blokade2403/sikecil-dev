@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\MasterBackend\UserProfil;
 
 use App\Http\Controllers\Controller;
-use App\Models\MasterBackend\SettingUser\Fase;
 use App\Models\MasterBackend\SettingUser\Position;
 use App\Models\MasterBackend\SettingUser\Role;
 use App\Models\MasterBackend\SettingUser\Unit;
@@ -83,11 +82,9 @@ class UserController extends Controller
         $positions = Position::all();
         $roles = Role::all();
         $units = Unit::all();
-        $fases = Fase::all();
-
         return view(
             'master_backend.user.edit',
-            compact('user', 'positions', 'roles', 'units', 'fases'),
+            compact('user', 'positions', 'roles', 'units'),
         );
     }
 

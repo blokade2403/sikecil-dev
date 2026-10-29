@@ -19,6 +19,7 @@ class AparCheck extends Model
         'id',
         'apar_id',
         'user_id',
+        'tahun_anggaran',
         'selang',
         'pengunci',
         'isi_tabung',

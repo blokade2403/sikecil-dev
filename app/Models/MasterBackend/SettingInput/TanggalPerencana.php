@@ -3,7 +3,6 @@
 namespace App\Models\MasterBackend\SettingInput;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\MasterBackend\SettingUser\Fase;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -19,8 +18,4 @@ class TanggalPerencana extends Model
         return $this->belongsTo(TahunAnggaran::class, 'id_tahun_anggaran');
     }
 
-    public function Fase()
-    {
-        return $this->belongsTo(Fase::class, 'id_fase');
-    }
 }

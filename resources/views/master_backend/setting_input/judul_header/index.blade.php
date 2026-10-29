@@ -1,5 +1,7 @@
 @extends('layouts.main')
 @section('content')
+    @include('components.partials.table.modern-admin-styles')
+    <div class="modern-admin-page">
     <div class="card mb-5 mb-xxl-12">
         <div class="card-body pt-9 pb-0">
             @include('components.partials.table.headermenu')
@@ -11,14 +13,15 @@
             <div class="card card-xl-stretch mb-5 mb-xl-8">
                 <div class="card-header border-0 pt-5">
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bolder fs-3 mb-1">Members Statistics</span>
+                        <span class="card-label fw-bolder fs-3 mb-1">Informasi Identitas Instansi</span>
+                        <span class="text-muted fs-7">Kelola nama, kontak, alamat, header, dan foto instansi</span>
                     </h3>
                 </div>
                 <div class="card-body">
                     @include('components.partials.table.showentrysearch')
                     <div class="table-responsive">
                         <table id="kt_customers_table"
-                            class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
+                            class="modern-table table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                             <thead>
                                 <tr class="fw-bolder text-muted">
                                     <th class="w-25px">
@@ -211,5 +214,5 @@
             </div>
         </div>
     </div>
-    @include('components.partials.calender')
+    </div>
 @endsection

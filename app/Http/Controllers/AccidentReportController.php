@@ -59,24 +59,35 @@ class AccidentReportController extends Controller
     {
         // dd(session()->all(), $request->all());
         $request->validate([
-            'tempat' => 'required',
+            'tempat' => 'required|string|max:255',
             'tanggal' => 'required|date',
-            'jam' => 'required',
-            'tipe' => 'required',
-            'cedera' => 'required',
-            'tingkat_cedera' => 'required',
-            'saksi' => 'required',
-            'employee_ids' => 'required|array',
+            'jam' => 'required|date_format:H:i',
+            'tipe' => 'required|in:accident,incident,near_miss',
+            'uraian' => 'required|string',
+            'cedera' => 'nullable|string|max:255',
+            'tingkat_cedera' => 'nullable|in:ringan,berat,meninggal',
+            'saksi' => 'nullable|string',
+            'employee_ids' => 'nullable|array',
             'employee_ids.*' => 'exists:employees,id',
-            'severity' => 'sometimes|array',
-            'severity.*' => 'nullable|string',
+            'severity' => 'nullable|array',
+            'severity.*' => 'nullable|in:ringan,berat,meninggal',
+            'injury_description' => 'nullable|array',
+            'injury_description.*' => 'nullable|string',
+            'sumber_kecelakaan' => 'nullable|string|max:255',
+            'tindak_lanjut' => 'nullable|string',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         // Upload foto
         if ($request->hasFile('foto')) {
+            $uploadDirectory = public_path('uploads/accidents');
+            if (! is_dir($uploadDirectory)) {
+                mkdir($uploadDirectory, 0755, true);
+            }
+
             $file = $request->file('foto');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/accidents'), $filename);
+            $file->move($uploadDirectory, $filename);
             $fotoPath = 'uploads/accidents/' . $filename;
         } else {
             $fotoPath = null;
@@ -105,24 +116,32 @@ class AccidentReportController extends Controller
             'foto' => $fotoPath,
         ]);
 
-        foreach ($request->employee_ids as $employeeId) {
-            $request->validate([
-                "severity.$employeeId" => 'required|string',
-            ]);
+        $employeeData = [];
+        foreach ($request->input('employee_ids', []) as $employeeId) {
+            $employeeData[$employeeId] = [
+                'severity' => $request->input("severity.$employeeId"),
+                'injury_description' => $request->input("injury_description.$employeeId"),
+            ];
         }
-
-        // Attach Korban ke Pivot
-        // foreach ($request->employee_ids as $employeeId) {
-
-        //     $accident->employees()->attach($employeeId, [
-        //         'severity' => $request->severity[$employeeId] ?? null,
-        //         'injury_description' => $request->injury_description[$employeeId] ?? null,
-        //     ]);
-        // }
+        $accident->employees()->sync($employeeData);
 
         return redirect()
-            ->route('accident.index')
+            ->route('accidents.index')
             ->with('success', 'Laporan berhasil disimpan');
+    }
+
+    public function destroy(string $id)
+    {
+        $accident = AccidentReport::findOrFail($id);
+
+        if ($accident->foto && file_exists(public_path($accident->foto))) {
+            unlink(public_path($accident->foto));
+        }
+
+        $accident->employees()->detach();
+        $accident->delete();
+
+        return redirect()->route('accidents.index')->with('success', 'Laporan berhasil dihapus');
     }
 
     public function update(Request $request, $id)

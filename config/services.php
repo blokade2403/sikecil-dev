@@ -2,6 +2,8 @@
 
 return [
 
+    'apar_qr_base_url' => env('APAR_QR_BASE_URL'),
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

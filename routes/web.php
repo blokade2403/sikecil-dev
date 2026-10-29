@@ -11,7 +11,7 @@ use App\Http\Controllers\EmployeeMedicalCheckController;
 use App\Http\Controllers\FitnessProgramController;
 use App\Http\Controllers\HiradcController;
 use App\Http\Controllers\MasterBackend\SettingInput\JudulHeaderController;
-use App\Http\Controllers\MasterBackend\SettingUser\FaseController;
+use App\Http\Controllers\MasterBackend\SettingInput\TahunAnggaranController;
 use App\Http\Controllers\MasterBackend\SettingUser\PositionController;
 use App\Http\Controllers\MasterBackend\SettingUser\RoleController;
 use App\Http\Controllers\MasterBackend\SettingUser\RoleUserController;
@@ -30,10 +30,11 @@ Route::controller(AuthController::class)->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
+Route::get('/apar/qr/{kode}', [AparController::class, 'detailQR'])->name('apar.detail.qr');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::prefix('setting-user')->group(function () {
-        Route::resource('fases', FaseController::class);
         Route::resource('units', UnitController::class);
         Route::resource('positions', PositionController::class);
         Route::resource('roles', RoleController::class);
@@ -48,8 +49,6 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('apars')->group(function () {
         Route::resource('apar', AparController::class);
-        Route::get('apar/detail/{kode}', [AparController::class, 'detailQR'])
-            ->name('apar.detail.qr');
         Route::get('/apar-check/{id}', [AparCheckController::class, 'create'])
             ->name('apar.check.create');
         Route::post('/apar-check', [AparCheckController::class, 'store'])
@@ -123,6 +122,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('setting-input')->group(function () {
+        Route::resource('tahun_anggarans', TahunAnggaranController::class);
         Route::resource('judul_headers', JudulHeaderController::class);
     });
 });

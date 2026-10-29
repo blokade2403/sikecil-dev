@@ -18,6 +18,7 @@
                  <form id="kt_modal_new_target_form" class="form fv-plugins-bootstrap5 fv-plugins-framework form-submit"
                      action="{{ route('hiradc.store') }}" method="post">
                      @csrf
+                     <input type="hidden" name="tahun_anggaran" value="{{ $selectedYear }}">
                      <div class="mb-13 text-center">
                          <h1 class="mb-3">Set First Target</h1>
                          <div class="text-muted fw-bold fs-5">If you need more info, please check

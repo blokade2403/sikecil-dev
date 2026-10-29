@@ -17,8 +17,8 @@
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
 		<!--end::Fonts-->
 		<!--begin::Global Stylesheets Bundle(used by all pages)-->
-		<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
-		<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+		<link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
+		<link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
 		<!--end::Global Stylesheets Bundle-->
 	</head>
 	<!--end::Head-->
@@ -51,7 +51,7 @@
 									</button>
 									<!--end::Mobile menu toggle-->
 									<!--begin::Logo image-->
-									<a href="../../demo1/dist/landing.html">
+									<a href="#">
 										<img alt="Logo" src="{{ asset('assets/media/logos/LOGO_SIKECIL.png') }}" class="logo-default h-100px h-lg-130px" />
 										<img alt="Logo" src="{{ asset('assets/media/logos/LOGO_SIKECIL.png') }}" class="logo-sticky h-60px h-lg-80px" />
 									</a>
@@ -80,7 +80,7 @@
 											<!--begin::Menu item-->
 											<div class="menu-item">
 												<!--begin::Menu link-->
-												<a class="menu-link nav-link py-3 px-4 px-xxl-6" href="#achievements" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Achievements</a>
+												<a class="menu-link nav-link py-3 px-4 px-xxl-6" href="#achievements" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Laporan Kecelakan Kerja</a>
 												<!--end::Menu link-->
 											</div>
 											<!--end::Menu item-->
@@ -91,20 +91,6 @@
 												<!--end::Menu link-->
 											</div>
 											<!--end::Menu item-->
-											<!--begin::Menu item-->
-											<div class="menu-item">
-												<!--begin::Menu link-->
-												<a class="menu-link nav-link py-3 px-4 px-xxl-6" href="#portfolio" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Portfolio</a>
-												<!--end::Menu link-->
-											</div>
-											<!--end::Menu item-->
-											<!--begin::Menu item-->
-											<div class="menu-item">
-												<!--begin::Menu link-->
-												<a class="menu-link nav-link py-3 px-4 px-xxl-6" href="#pricing" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Pricing</a>
-												<!--end::Menu link-->
-											</div>
-											<!--end::Menu item-->
 										</div>
 										<!--end::Menu-->
 									</div>
@@ -112,7 +98,6 @@
 								<!--end::Menu wrapper-->
 								<!--begin::Toolbar-->
 								<div class="flex-equal text-end ms-1">
-									<a href="{{ route('login.form') }}" class="btn btn-success">Sign In</a>
 								</div>
 								<!--end::Toolbar-->
 							</div>
@@ -262,11 +247,6 @@
 							<!--begin::Item-->
 							<div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
 								<img src="assets/media/product-demos/demo4.png" class="card-rounded shadow mw-100" alt="" />
-							</div>
-							<!--end::Item-->
-							<!--begin::Item-->
-							<div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
-								<img src="assets/media/product-demos/demo5.png" class="card-rounded shadow mw-100" alt="" />
 							</div>
 							<!--end::Item-->
 						</div>
@@ -443,7 +423,7 @@
 					<!--begin::Heading-->
 					<div class="text-center mb-17">
 						<!--begin::Title-->
-						<h3 class="fs-2hx text-dark mb-5" id="clients" data-kt-scroll-offset="{default: 125, lg: 150}">What Our Clients Say</h3>
+						<h3 class="fs-2hx text-dark mb-5" id="team" data-kt-scroll-offset="{default: 125, lg: 150}">What Our Clients Say</h3>
 						<!--end::Title-->
 						<!--begin::Description-->
 						<div class="fs-5 text-muted fw-bold">Save thousands to millions of bucks by using single tool
@@ -619,16 +599,16 @@
 						<!--begin::Content-->
 						<div class="my-2 me-5">
 							<!--begin::Title-->
-							<div class="fs-1 fs-lg-2qx fw-bolder text-white mb-2">Start With Metronic Today,
-							<span class="fw-normal">Speed Up Development!</span></div>
+							<div class="fs-1 fs-lg-2qx fw-bolder text-white mb-2">Keamanan dan Kesehatan Kerja (K3) Rumah Sakit
+							</div>
 							<!--end::Title-->
 							<!--begin::Description-->
-							<div class="fs-6 fs-lg-5 text-white fw-bold opacity-75">Join over 100,000 Professionals Community to Stay Ahead</div>
+							<div class="fs-6 fs-lg-5 text-white fw-bold opacity-75">Utamakan keamanan dan kesehatan kerja di rumah sakit</div>
 							<!--end::Description-->
 						</div>
 						<!--end::Content-->
 						<!--begin::Link-->
-						<a href="https://1.envato.market/EA4JP" class="btn btn-lg btn-outline border-2 btn-outline-white flex-shrink-0 my-2">Purchase on Themeforest</a>
+						<a href="{{ route('login.form') }}" class="btn btn-lg btn-outline border-2 btn-outline-white flex-shrink-0 my-2">Log In</a>
 						<!--end::Link-->
 					</div>
 					<!--end::Highlight-->
@@ -650,104 +630,6 @@
 					<!--begin::Container-->
 					<div class="container">
 						<!--begin::Row-->
-						<div class="row py-10 py-lg-20">
-							<!--begin::Col-->
-							<div class="col-lg-6 pe-lg-16 mb-10 mb-lg-0">
-								<!--begin::Block-->
-								<div class="rounded landing-dark-border p-9 mb-10">
-									<!--begin::Title-->
-									<h2 class="text-white">Would you need a Custom License?</h2>
-									<!--end::Title-->
-									<!--begin::Text-->
-									<span class="fw-normal fs-4 text-gray-700">Email us to
-									<a href="https://keenthemes.com/support" class="text-white opacity-50 text-hover-primary">support@keenthemes.com</a></span>
-									<!--end::Text-->
-								</div>
-								<!--end::Block-->
-								<!--begin::Block-->
-								<div class="rounded landing-dark-border p-9">
-									<!--begin::Title-->
-									<h2 class="text-white">How About a Custom Project?</h2>
-									<!--end::Title-->
-									<!--begin::Text-->
-									<span class="fw-normal fs-4 text-gray-700">Use Our Custom Development Service.
-									<a href="../../demo1/dist/pages/profile/overview.html" class="text-white opacity-50 text-hover-primary">Click to Get a Quote</a></span>
-									<!--end::Text-->
-								</div>
-								<!--end::Block-->
-							</div>
-							<!--end::Col-->
-							<!--begin::Col-->
-							<div class="col-lg-6 ps-lg-16">
-								<!--begin::Navs-->
-								<div class="d-flex justify-content-center">
-									<!--begin::Links-->
-									<div class="d-flex fw-bold flex-column me-20">
-										<!--begin::Subtitle-->
-										<h4 class="fw-bolder text-gray-400 mb-6">More for Metronic</h4>
-										<!--end::Subtitle-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5 mb-6">FAQ</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5 mb-6">Documentaions</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5 mb-6">Video Tuts</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5 mb-6">Changelog</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5 mb-6">Github</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="text-white opacity-50 text-hover-primary fs-5">Tutorials</a>
-										<!--end::Link-->
-									</div>
-									<!--end::Links-->
-									<!--begin::Links-->
-									<div class="d-flex fw-bold flex-column ms-lg-20">
-										<!--begin::Subtitle-->
-										<h4 class="fw-bolder text-gray-400 mb-6">Stay Connected</h4>
-										<!--end::Subtitle-->
-										<!--begin::Link-->
-										<a href="#" class="mb-6">
-											<img src="assets/media/svg/brand-logos/facebook-4.svg" class="h-20px me-2" alt="" />
-											<span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Facebook</span>
-										</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="mb-6">
-											<img src="assets/media/svg/brand-logos/github.svg" class="h-20px me-2" alt="" />
-											<span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Github</span>
-										</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="mb-6">
-											<img src="assets/media/svg/brand-logos/twitter.svg" class="h-20px me-2" alt="" />
-											<span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Twitter</span>
-										</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="mb-6">
-											<img src="assets/media/svg/brand-logos/dribbble-icon-1.svg" class="h-20px me-2" alt="" />
-											<span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Dribbble</span>
-										</a>
-										<!--end::Link-->
-										<!--begin::Link-->
-										<a href="#" class="mb-6">
-											<img src="assets/media/svg/brand-logos/instagram-2-1.svg" class="h-20px me-2" alt="" />
-											<span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Instagram</span>
-										</a>
-										<!--end::Link-->
-									</div>
-									<!--end::Links-->
-								</div>
-								<!--end::Navs-->
-							</div>
-							<!--end::Col-->
-						</div>
 						<!--end::Row-->
 					</div>
 					<!--end::Container-->
@@ -761,27 +643,16 @@
 							<!--begin::Copyright-->
 							<div class="d-flex align-items-center order-2 order-md-1">
 								<!--begin::Logo-->
-								<a href="../../demo1/dist/landing.html">
-									<img alt="Logo" src="assets/media/logos/logo-landing.svg" class="h-15px h-md-20px" />
+								<a href="#">
+									<img alt="Logo" src="{{ asset('assets/media/logos/LOGO_SIKECIL.png') }}" class="h-45px h-md-50px" />
 								</a>
 								<!--end::Logo image-->
 								<!--begin::Logo image-->
-								<span class="mx-5 fs-6 fw-bold text-gray-600 pt-1" href="https://keenthemes.com">© 2021 Keenthemes Inc.</span>
+								<span class="mx-5 fs-6 fw-bold text-gray-600 pt-1" href="https://keenthemes.com">© 2026 Sikecil - Sistem Kesehatan Cilincing.</span>
 								<!--end::Logo image-->
 							</div>
 							<!--end::Copyright-->
 							<!--begin::Menu-->
-							<ul class="menu menu-gray-600 menu-hover-primary fw-bold fs-6 fs-md-5 order-1 mb-5 mb-md-0">
-								<li class="menu-item">
-									<a href="https://keenthemes.com" target="_blank" class="menu-link px-2">About</a>
-								</li>
-								<li class="menu-item mx-5">
-									<a href="https://keenthemes.com/support" target="_blank" class="menu-link px-2">Support</a>
-								</li>
-								<li class="menu-item">
-									<a href="" target="_blank" class="menu-link px-2">Purchase</a>
-								</li>
-							</ul>
 							<!--end::Menu-->
 						</div>
 						<!--end::Wrapper-->
@@ -808,16 +679,16 @@
 		<script>var hostUrl = "assets/";</script>
 		<!--begin::Javascript-->
 		<!--begin::Global Javascript Bundle(used by all pages)-->
-		<script src="assets/plugins/global/plugins.bundle.js"></script>
-		<script src="assets/js/scripts.bundle.js"></script>
+		<script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+		<script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
 		<!--end::Global Javascript Bundle-->
 		<!--begin::Page Vendors Javascript(used by this page)-->
-		<script src="assets/plugins/custom/fslightbox/fslightbox.bundle.js"></script>
-		<script src="assets/plugins/custom/typedjs/typedjs.bundle.js"></script>
+		<script src="{{ asset('assets/plugins/custom/fslightbox/fslightbox.bundle.js') }}"></script>
+		<script src="{{ asset('assets/plugins/custom/typedjs/typedjs.bundle.js') }}"></script>
 		<!--end::Page Vendors Javascript-->
 		<!--begin::Page Custom Javascript(used by this page)-->
-		<script src="assets/js/custom/landing.js"></script>
-		<script src="assets/js/custom/pages/company/pricing.js"></script>
+		<script src="{{ asset('assets/js/custom/landing.js') }}"></script>
+		<script src="{{ asset('assets/js/custom/pages/company/pricing.js') }}"></script>
 		<!--end::Page Custom Javascript-->
 		<!--end::Javascript-->
 	</body>

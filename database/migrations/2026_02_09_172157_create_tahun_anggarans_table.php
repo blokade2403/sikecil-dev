@@ -14,16 +14,10 @@ return new class extends Migration {
             $table->uuid("id")->primary();
             $table->string("nama_tahun_anggaran"); // 2026, 2027
 
-            $table->uuid("fase_id")->nullable(); // fase aktif tahun ini
             $table->enum("status", ["aktif", "nonaktif"])->default("nonaktif");
 
             $table->timestamps();
 
-            $table
-                ->foreign("fase_id")
-                ->references("id")
-                ->on("fases")
-                ->nullOnDelete();
         });
     }
 

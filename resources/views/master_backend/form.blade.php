@@ -160,7 +160,7 @@
                                             </div>
                                         </div>
                                         <div class="card-block card-header-right">
-                                            <a href="{{ route('fases.create') }}"
+                                            <a href="{{ route('dashboard') }}"
                                                 class="btn btn-sm btn-secondary btn-outline-secondary me-4">
                                                 <i class="icofont icofont-circled-left"></i> Kembali
                                             </a>

@@ -26,4 +26,11 @@ class Apar extends Model
     {
         return $this->hasMany(AparCheck::class);
     }
+
+    public function getQrUrlAttribute(): string
+    {
+        $baseUrl = rtrim(config('services.apar_qr_base_url') ?: config('app.url'), '/');
+
+        return $baseUrl . route('apar.detail.qr', $this->kode_qr, false);
+    }
 }

@@ -19,6 +19,8 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+
+
         $statistik = [
             'totalCheck' => EmployeeHealthCheck::count(),
             'totalPegawai' => Employee::count(),

@@ -17,10 +17,6 @@ class CheckFase
             abort(403, 'Tahun anggaran tidak aktif');
         }
 
-        if ($tahun->fase->nama_fase !== 'Perencanaan') {
-            abort(403, 'Fase saat ini tidak mengizinkan edit');
-        }
-
         return $next($request);
     }
 }

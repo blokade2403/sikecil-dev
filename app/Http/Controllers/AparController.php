@@ -9,7 +9,16 @@ class AparController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Apar::query();
+        preg_match('/(?:19|20)\d{2}/', (string) session('tahun_anggaran'), $sessionYearMatch);
+        $sessionYear = isset($sessionYearMatch[0]) ? (int) $sessionYearMatch[0] : (int) now()->format('Y');
+
+        $query = Apar::with([
+            'checks' => function ($checks) use ($sessionYear) {
+                $checks->where('tahun_anggaran', $sessionYear)
+                    ->with('user')
+                    ->latest();
+            },
+        ]);
 
         // FILTER
         if ($request->filled('lokasi')) {
@@ -54,7 +63,8 @@ class AparController extends Controller
             'totalApar',
             'totalBaik',
             'totalRusak',
-            'totalHabis'
+            'totalHabis',
+            'sessionYear'
         ), [
             'title' => 'Halaman Data APAR',
             'title2' => 'APAR',
@@ -114,9 +124,7 @@ class AparController extends Controller
         $apar = Apar::with('checks')->findOrFail($id);
 
         // generate QR
-        $qr = "https://quickchart.io/qr?text=" .
-            urlencode(route('apar.detail.qr', $apar->kode_qr)) .
-            "&size=200";
+        $qr = 'https://quickchart.io/qr?text=' . urlencode($apar->qr_url) . '&size=200';
 
         return view('apar.show', compact('apar', 'qr'));
     }
@@ -125,6 +133,14 @@ class AparController extends Controller
     public function detailQR($kode)
     {
         $apar = Apar::where('kode_qr', $kode)->firstOrFail();
-        return view('apar.detail', compact('apar'));
+        preg_match('/(?:19|20)\\d{2}/', (string) session('tahun_anggaran'), $sessionYearMatch);
+        $sessionYear = isset($sessionYearMatch[0]) ? (int) $sessionYearMatch[0] : (int) now()->format('Y');
+        $latestCheck = $apar->checks()
+            ->where('tahun_anggaran', $sessionYear)
+            ->with('user')
+            ->latest()
+            ->first();
+
+        return view('apar.detail', compact('apar', 'sessionYear', 'latestCheck'));
     }
 }

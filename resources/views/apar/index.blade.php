@@ -1,381 +1,166 @@
 @extends('layouts.main')
+
 @section('content')
-    <div class="card mb-5 mb-xxl-12">
-        <div class="card-body pt-9 pb-0">
-            <div class="card mb-6 mb-xl-9">
-                <div class="card-body pt-9 pb-0">
-                    <div class="d-flex flex-wrap flex-sm-nowrap mb-6">
-                        <div
-                            class="d-flex flex-center flex-shrink-0 bg-light rounded w-100px h-100px w-lg-150px h-lg-150px me-7 mb-4">
-                            <img class="mw-150px mw-lg-175px" src="{{ asset('assets/media/svg/brand-logos/apar.png') }}" alt="image">
-                        </div>
-                        <div class="flex-grow-1">
-                            <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
-                                <div class="d-flex flex-column">
-                                    <div class="d-flex align-items-center mb-1">
-                                        <a href="#"
-                                            class="text-gray-800 text-hover-primary fs-2 fw-bolder me-3">{{ $title }}</a>
-                                        <span class="badge badge-light-success me-auto">In Progress</span>
-                                    </div>
-                                    <div class="d-flex flex-wrap fw-bold mb-4 fs-5 text-gray-400">#1 Alat Pemadam Api Ringan (APAR)</div>
-                                </div>
-                                <div class="d-flex mb-4" data-bs-toggle="tooltip" data-bs-placement="top"
-                                    data-bs-trigger="hover" title="Click to add a user">
-                                    <a href="#" class="btn btn-sm btn-primary me-3" data-bs-toggle="modal"
-                                        data-bs-target="#kt_modal_new_target">Tambah Data</a>
-                                    <div class="me-0">
-                                        <button class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="bi bi-three-dots fs-3"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                           <div class="row g-5 g-xl-8">
+    <style>
+        .apar-page .apar-hero { padding: 1.5rem; border-radius: 16px; }
+        .apar-page .apar-kpi { border: 1px solid rgba(255,255,255,.25); border-radius: 14px; background: rgba(255,255,255,.1); }
+        .apar-page .apar-card { overflow: hidden; border: 1px solid #edf0f4; border-radius: 16px; }
+        .apar-page .apar-table thead th {
+            padding-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #edf0f4;
+            background: #f8fafc; color: #697586; font-size: 11px; font-weight: 700;
+            letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+        }
+        .apar-page .apar-table tbody td { padding-top: 16px; padding-bottom: 16px; vertical-align: middle; }
+        .apar-page .apar-qr { width: 76px; height: 76px; border: 1px solid #edf0f4; border-radius: 10px; object-fit: cover; }
+        @media (max-width: 575.98px) { .apar-page .apar-hero { padding: 1rem; } }
+    </style>
 
-    {{-- Total APAR --}}
-    <div class="col-xl-3">
-        <div class="card card-xl-stretch mb-xl-8 hover-elevate-up shadow-sm">
-            <div class="card-body">
-
-                <div class="d-flex align-items-center">
-                    <div class="symbol symbol-50px me-5">
-                        <span class="symbol-label bg-light-primary">
-                            <i class="ki-duotone ki-shield-tick fs-1 text-primary"></i>
-                        </span>
-                    </div>
-
-                    <div>
-                        <div class="fs-2hx fw-bold text-dark">
-                            {{ $totalApar }}
-                        </div>
-
-                        <div class="fs-6 fw-semibold text-muted">
-                            Total APAR
-                        </div>
-                    </div>
+    <div class="apar-page">
+        <section class="standard-page-hero apar-hero mb-6">
+            <div class="d-flex align-items-start justify-content-between gap-4 flex-wrap">
+                <div>
+                    <span class="badge badge-light-warning fw-bold mb-3">KESELAMATAN KEBAKARAN</span>
+                    <h1 class="text-white fw-bolder fs-2x mb-2">{{ $title }}</h1>
+                    <p class="text-white-50 fs-5 mb-0">Pantau inventaris, kondisi, lokasi, dan masa berlaku APAR.</p>
                 </div>
-
-                <div class="separator separator-dashed my-5"></div>
-
-                <div class="text-gray-500 fs-7">
-                    Total seluruh APAR yang terdaftar
-                </div>
-
+                <a href="#kt_modal_new_target" class="btn btn-light-primary fw-bold px-5 py-3"
+                    data-bs-toggle="modal" data-bs-target="#kt_modal_new_target">
+                    <i class="fas fa-plus me-2"></i>Tambah APAR
+                </a>
             </div>
-        </div>
-    </div>
 
-    {{-- Kondisi Baik --}}
-    <div class="col-xl-3">
-        <div class="card card-xl-stretch mb-xl-8 hover-elevate-up shadow-sm">
-            <div class="card-body">
-
-                <div class="d-flex align-items-center">
-                    <div class="symbol symbol-50px me-5">
-                        <span class="symbol-label bg-light-success">
-                            <i class="ki-duotone ki-check-circle fs-1 text-success"></i>
-                        </span>
-                    </div>
-
-                    <div>
-                        <div class="fs-2hx fw-bold text-success">
-                            {{ $totalBaik }}
-                        </div>
-
-                        <div class="fs-6 fw-semibold text-muted">
-                            Kondisi Baik
-                        </div>
+            <div class="row g-3 mt-4">
+                <div class="col-6 col-xl-3">
+                    <div class="apar-kpi p-4 h-100">
+                        <div class="text-white-50 fs-8 text-uppercase fw-bold">Total APAR</div>
+                        <div class="text-white fs-2 fw-bolder">{{ $totalApar }}</div>
+                        <div class="text-white-50 fs-7">Seluruh APAR terdaftar</div>
                     </div>
                 </div>
-
                 @php
                     $persenBaik = $totalApar > 0 ? round(($totalBaik / $totalApar) * 100) : 0;
-                @endphp
-
-                <div class="progress h-8px mt-5 bg-light-success">
-                    <div class="progress-bar bg-success"
-                        style="width: {{ $persenBaik }}%">
-                    </div>
-                </div>
-
-                <div class="mt-2 text-end text-success fw-bold">
-                    {{ $persenBaik }}%
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    {{-- Kondisi Rusak --}}
-    <div class="col-xl-3">
-        <div class="card card-xl-stretch mb-xl-8 hover-elevate-up shadow-sm">
-            <div class="card-body">
-
-                <div class="d-flex align-items-center">
-                    <div class="symbol symbol-50px me-5">
-                        <span class="symbol-label bg-light-danger">
-                            <i class="ki-duotone ki-cross-circle fs-1 text-danger"></i>
-                        </span>
-                    </div>
-
-                    <div>
-                        <div class="fs-2hx fw-bold text-danger">
-                            {{ $totalRusak }}
-                        </div>
-
-                        <div class="fs-6 fw-semibold text-muted">
-                            Kondisi Rusak
-                        </div>
-                    </div>
-                </div>
-
-                @php
                     $persenRusak = $totalApar > 0 ? round(($totalRusak / $totalApar) * 100) : 0;
-                @endphp
-
-                <div class="progress h-8px mt-5 bg-light-danger">
-                    <div class="progress-bar bg-danger"
-                        style="width: {{ $persenRusak }}%">
-                    </div>
-                </div>
-
-                <div class="mt-2 text-end text-danger fw-bold">
-                    {{ $persenRusak }}%
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    {{-- Kondisi Habis --}}
-    <div class="col-xl-3">
-        <div class="card card-xl-stretch mb-xl-8 hover-elevate-up shadow-sm">
-            <div class="card-body">
-
-                <div class="d-flex align-items-center">
-                    <div class="symbol symbol-50px me-5">
-                        <span class="symbol-label bg-light-warning">
-                            <i class="ki-duotone ki-information-5 fs-1 text-warning"></i>
-                        </span>
-                    </div>
-
-                    <div>
-                        <div class="fs-2hx fw-bold text-warning">
-                            {{ $totalHabis }}
-                        </div>
-
-                        <div class="fs-6 fw-semibold text-muted">
-                            Kondisi Habis
-                        </div>
-                    </div>
-                </div>
-
-                @php
                     $persenHabis = $totalApar > 0 ? round(($totalHabis / $totalApar) * 100) : 0;
                 @endphp
-
-                <div class="progress h-8px mt-5 bg-light-warning">
-                    <div class="progress-bar bg-warning"
-                        style="width: {{ $persenHabis }}%">
+                <div class="col-6 col-xl-3">
+                    <div class="apar-kpi p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center"><div class="text-white-50 fs-8 text-uppercase fw-bold">Kondisi baik</div><i class="fas fa-check-circle text-white-50"></i></div>
+                        <div class="text-white fs-2 fw-bolder">{{ $totalBaik }} <span class="fs-7 fw-semibold">({{ $persenBaik }}%)</span></div>
+                        <div class="progress h-5px mt-2 bg-white bg-opacity-25"><div class="progress-bar bg-success" style="width: {{ $persenBaik }}%"></div></div>
                     </div>
                 </div>
-
-                <div class="mt-2 text-end text-warning fw-bold">
-                    {{ $persenHabis }}%
+                <div class="col-6 col-xl-3">
+                    <div class="apar-kpi p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center"><div class="text-white-50 fs-8 text-uppercase fw-bold">Kondisi rusak</div><i class="fas fa-tools text-white-50"></i></div>
+                        <div class="text-white fs-2 fw-bolder">{{ $totalRusak }} <span class="fs-7 fw-semibold">({{ $persenRusak }}%)</span></div>
+                        <div class="progress h-5px mt-2 bg-white bg-opacity-25"><div class="progress-bar bg-danger" style="width: {{ $persenRusak }}%"></div></div>
+                    </div>
                 </div>
-
-            </div>
-        </div>
-    </div>
-
-</div>
-                        </div>
+                <div class="col-6 col-xl-3">
+                    <div class="apar-kpi p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center"><div class="text-white-50 fs-8 text-uppercase fw-bold">Kondisi habis</div><i class="fas fa-exclamation-triangle text-white-50"></i></div>
+                        <div class="text-white fs-2 fw-bolder">{{ $totalHabis }} <span class="fs-7 fw-semibold">({{ $persenHabis }}%)</span></div>
+                        <div class="progress h-5px mt-2 bg-white bg-opacity-25"><div class="progress-bar bg-warning" style="width: {{ $persenHabis }}%"></div></div>
                     </div>
                 </div>
             </div>
-            @include('apar.modal_add')
-        </div>
-    </div>
-    <div class="row gy-5 g-xl-8">
-        <div class="col-xl-12">
-            <div class="card card-xl-stretch mb-5 mb-xl-8">
-                <div class="card-header border-0 pt-5">
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bolder fs-3 mb-1">Members Statistics</span>
-                    </h3>
+        </section>
+
+        @include('apar.modal_add')
+
+        <section class="apar-card card mb-6">
+            <div class="card-header border-0 pt-6">
+                <div>
+                    <h2 class="card-title text-gray-900 fw-bolder fs-3 mb-1">Daftar APAR</h2>
+                    <span class="text-muted fs-7">Kode QR, kondisi, dan informasi lokasi setiap unit</span>
                 </div>
-                <div class="card-body">
-                    @include('components.partials.table.showentrysearch')
-                    <div class="table-responsive">
-                        <table id="kt_customers_table"
-                            class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
-                            <thead>
-                                <tr class="fw-bolder text-muted">
-                                    <th class="w-25px">
-                                        <div class="form-check form-check-sm form-check-custom form-check-solid">
-                                            <input class="form-check-input" type="checkbox" value="1"
-                                                data-kt-check="true" data-kt-check-target=".widget-9-check" />
-                                        </div>
-                                    </th>
-                                    <th class="min-w-20px">No</th>
-                                    <th class="min-w-150px">Kode/Jenis Apar</th>
-                                    <th class="min-w-120px">QR Code</th>
-                                    <th class="min-w-120px">Lokasi</th>
-                                    <th class="min-w-100px text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+            </div>
+            <div class="card-body pt-3">
+                @include('components.partials.table.showentrysearch')
+                <div class="table-responsive">
+                    <table id="kt_customers_table" class="apar-table table table-hover align-middle gs-0 gy-4"
+                        style="min-width:1000px">
+                        <thead>
+                            <tr>
+                                <th class="w-25px"><input class="form-check-input" type="checkbox" value="1" data-kt-check="true" data-kt-check-target=".widget-9-check" aria-label="Pilih semua"></th>
+                                <th>No.</th>
+                                <th>Identitas APAR</th>
+                                <th>Lokasi</th>
+                                <th>Masa berlaku</th>
+                                <th>Kondisi</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($apars as $item)
                                 @php
-                                    $no = 1;
+                                    $conditionClass = match ($item->kondisi) {
+                                        'Baik' => 'badge-light-success',
+                                        'Rusak' => 'badge-light-danger',
+                                        'Habis' => 'badge-light-warning',
+                                        default => 'badge-light-secondary',
+                                    };
                                 @endphp
-                                @foreach ($apars as $item)
-                                    <tr>
-                                        <td>
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid">
-                                                <input class="form-check-input widget-9-check" type="checkbox"
-                                                    value="1" />
+                                <tr>
+                                    <td><input class="form-check-input widget-9-check" type="checkbox" value="{{ $item->id }}" aria-label="Pilih APAR"></td>
+                                    <td class="text-muted fw-bold">{{ $loop->iteration }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img class="apar-qr" src="https://quickchart.io/qr?text={{ urlencode($item->qr_url) }}" alt="QR APAR {{ $item->kode_qr }}" loading="lazy">
+                                            <div>
+                                                <div class="text-gray-900 fw-bolder">{{ $item->kode_qr }}</div>
+                                                <div class="text-muted fs-7">{{ $item->jenis_apar }} · {{ $item->ukuran }}</div>
+                                                <div class="text-gray-400 fs-8 mt-1">ID: {{ $item->id }}</div>
                                             </div>
-                                        </td>
-                                        <td>{{ $no++ }}</td>
-                                        <td>
-                                            <div class="card mb-2 mb-xxl-6">
-                                                <div class="card-body pb-0">
-                                                    <div class="d-flex align-items-center mb-3">
-                                                        <div class="d-flex align-items-center flex-grow-1">
-                                                            <div class="symbol symbol-245px me-3">
-                                                                <img src="https://quickchart.io/qr?text={{ urlencode(route('apar.detail.qr', $item->kode_qr)) }}"
-                                                                    alt="" />
-                                                            </div>
-                                                            <div class="d-flex flex-column">
-                                                                <a href="#"
-                                                                    class="text-gray-900 text-hover-primary fs-6 fw-bolder">{{ $item->kode_qr }}</a>
-                                                                <span class="text-gray-400 fw-bold">Jenis Apar:
-                                                                    {{ $item->jenis_apar }}</span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="mb-1">
-                                                        <div class="text-gray-800 fs-8 mb-2">ID : {{ $item->id }} </div>
-                                                    </div>
-                                                    <div class="d-flex align-items-center mb-5">
-                                                        <a href="#"
-                                                            class="text-gray-800 fw-bolder text-hover-primary px-4 py-2 me-4">
-                                                            <span class="svg-icon svg-icon-3">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                                    height="24" viewBox="0 0 24 24" fill="none">
-                                                                    <path opacity="0.3"
-                                                                        d="M20 3H4C2.89543 3 2 3.89543 2 5V16C2 17.1046 2.89543 18 4 18H4.5C5.05228 18 5.5 18.4477 5.5 19V21.5052C5.5 22.1441 6.21212 22.5253 6.74376 22.1708L11.4885 19.0077C12.4741 18.3506 13.6321 18 14.8167 18H20C21.1046 18 22 17.1046 22 16V5C22 3.89543 21.1046 3 20 3Z"
-                                                                        fill="black" />
-                                                                    <rect x="6" y="12" width="7" height="2"
-                                                                        rx="1" fill="black" />
-                                                                    <rect x="6" y="7" width="12" height="2"
-                                                                        rx="1" fill="black" />
-                                                                </svg>
-                                                            </span>
-                                                            <!--end::Svg Icon-->Kondisi Apar: @if ($item->kondisi == 'Baik')
-                                                                <span class="badge badge-light-success">Baik</span>
-                                                            @elseif ($item->kondisi == 'Rusak')
-                                                                <span class="badge badge-light-danger">Rusak</span>
-                                                            @elseif ($item->kondisi == 'Habis')
-                                                                <span class="badge badge-light-warning">Habis</span>
-                                                            @endif
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="d-flex">
-                                                <div class="d-flex flex-column">
-                                                    <span class="text-gray-800 fs-7 fw-normal pt-1">Expire Date:
-                                                        #&nbsp;{{ $item->expire_date->format('d-m-Y') }}
-                                                    </span>
-                                                    <span class="text-gray-800 fs-7 fw-normal pt-1">Created At:
-                                                        #&nbsp;{{ $item->created_at->format('d-m-Y') }}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="d-flex flex-column">
-                                                <span class="text-gray-800 fs-7 fw-normal pt-1">Lokasi:
-                                                    #&nbsp;{{ $item->lokasi }}</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="d-flex justify-content-end flex-shrink-0">
-                                                <a href="#"
-                                                    class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#aparModal{{ $item->id }}">
-                                                    <span class="svg-icon svg-icon-3">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                            height="24" viewBox="0 0 24 24" fill="none">
-                                                            <path
-                                                                d="M17.5 11H6.5C4 11 2 9 2 6.5C2 4 4 2 6.5 2H17.5C20 2 22 4 22 6.5C22 9 20 11 17.5 11ZM15 6.5C15 7.9 16.1 9 17.5 9C18.9 9 20 7.9 20 6.5C20 5.1 18.9 4 17.5 4C16.1 4 15 5.1 15 6.5Z"
-                                                                fill="black" />
-                                                            <path opacity="0.3"
-                                                                d="M17.5 22H6.5C4 22 2 20 2 17.5C2 15 4 13 6.5 13H17.5C20 13 22 15 22 17.5C22 20 20 22 17.5 22ZM4 17.5C4 18.9 5.1 20 6.5 20C7.9 20 9 18.9 9 17.5C9 16.1 7.9 15 6.5 15C5.1 15 4 16.1 4 17.5Z"
-                                                                fill="black" />
-                                                        </svg>
-                                                    </span>
-                                                </a>
-                                                <a href="#"
-                                                    class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#editAparModal{{ $item->id }}">
-                                                    <span class="svg-icon svg-icon-3">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                            height="24" viewBox="0 0 24 24" fill="none">
-                                                            <path opacity="0.3"
-                                                                d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z"
-                                                                fill="black" />
-                                                            <path
-                                                                d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z"
-                                                                fill="black" />
-                                                        </svg>
-                                                    </span>
-                                                </a>
-                                                <form action="{{ route('apar.destroy', $item->id) }}" method="POST"
-                                                    class="d-inline form-delete">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit"
-                                                        class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm">
-                                                        <span class="svg-icon svg-icon-3">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                                height="24" viewBox="0 0 24 24" fill="none">
-
-                                                                <path
-                                                                    d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z"
-                                                                    fill="black" />
-
-                                                                <path opacity="0.5"
-                                                                    d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z"
-                                                                    fill="black" />
-
-                                                                <path opacity="0.5"
-                                                                    d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z"
-                                                                    fill="black" />
-                                                            </svg>
-                                                        </span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                        @include('apar.modal_detail')
-                        @include('apar.modal_edit')
-                    </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="text-gray-800 fw-semibold">{{ $item->lokasi }}</div>
+                                        <div class="text-muted fs-8 mt-1">Ditambahkan {{ $item->created_at->format('d M Y') }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="text-gray-800 fw-semibold">{{ $item->expire_date?->format('d M Y') ?? '-' }}</div>
+                                        @if ($item->expire_date)
+                                            <div class="text-muted fs-8 mt-1">{{ $item->expire_date->isPast() ? 'Sudah kedaluwarsa' : 'Tanggal kedaluwarsa' }}</div>
+                                        @endif
+                                    </td>
+                                    <td><span class="badge {{ $conditionClass }} fs-7">{{ $item->kondisi ?: 'Belum diisi' }}</span></td>
+                                    <td>
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <button type="button" title="Detail APAR" aria-label="Detail APAR"
+                                                class="btn btn-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#aparModal{{ $item->id }}">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button type="button" title="Edit APAR" aria-label="Edit APAR"
+                                                class="btn btn-light btn-active-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#editAparModal{{ $item->id }}">
+                                                <i class="fas fa-pen"></i>
+                                            </button>
+                                            <form action="{{ route('apar.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus data APAR ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" title="Hapus APAR" aria-label="Hapus APAR" class="btn btn-light btn-active-light-danger btn-icon btn-sm">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
+                @if ($apars->isEmpty())
+                    <div class="text-center py-10">
+                        <div class="text-gray-400 mb-3"><i class="fas fa-fire-extinguisher fs-2x"></i></div>
+                        <div class="text-gray-800 fw-bold mb-1">Belum ada data APAR</div>
+                        <div class="text-muted fs-7">Tambahkan APAR untuk mulai mengelola inventaris keselamatan.</div>
+                    </div>
+                @endif
+                @include('apar.modal_detail')
+                @include('apar.modal_edit')
             </div>
-        </div>
+        </section>
     </div>
+
     @include('components.partials.calender')
 @endsection
-
-
